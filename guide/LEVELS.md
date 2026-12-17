@@ -35,6 +35,16 @@ You need: Node, GitHub and [gitleaks](https://github.com/gitleaks/gitleaks) (`br
 | Add a second opinion | [`docs/INDEPENDENT_REVIEW.md`](../docs/INDEPENDENT_REVIEW.md) | Have a model from another company read each branch cold. |
 | Share the settings | git | Commit `.claude/settings.json`. Keep personal overrides in `.claude/settings.local.json`, which stays out of git. |
 
+### Check that Level 2 works
+
+```
+npm install   # only for the pre-commit hook (lefthook). Skip it if you do not use Node. Its placeholder `npm test` script is not used, because ./check runs your commands from checks.config.json
+node --test scripts/agent-hooks.test.mjs
+./check quick
+```
+
+`./check quick` needs [gitleaks](https://github.com/gitleaks/gitleaks) installed. You do not need any of this at Level 1.
+
 ## Level 3: a team, a large or existing codebase, or several agents at once
 
 | Change | Where | What to do |

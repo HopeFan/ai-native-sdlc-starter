@@ -38,7 +38,7 @@ I used React and TypeScript for the front end, Python for the back end, Supabase
 
 **1. The intent changed while I planned and designed.** Questioning the first plan showed that its riskiest step was keeping a readable folder and the database in step. What I really needed was to see exactly which CV and cover letter went with a job. So I changed the intent, then the spec and plan to match. [`guide/INTENT-SPEC-PLAN.md`](INTENT-SPEC-PLAN.md) has more.
 
-**2. A mistake became a rule.** A browser test that checked something was absent passed before the page had loaded, so it could never fail. It happened twice. I fixed the cause, wrote the rule into [`AGENTS.md`](../AGENTS.md), and the test now waits for the page before it checks. This is the "twice becomes a rule" step in [`guide/HARNESS.md`](HARNESS.md).
+**2. A mistake became a rule.** A browser test that checked something was absent passed before the page had loaded, so it could never fail. It happened twice. I fixed the cause, wrote the rule into [`AGENTS.md`](../AGENTS.md), and the test now waits for the page before it checks. This is the step where a mistake that happens twice becomes a rule. It is described in [`guide/HARNESS.md`](HARNESS.md).
 
 **3. A check failed on CI but passed on my laptop.** A one-second limit on each unit test failed on CI, because the sample data was built in every test and CI has fewer cores. I did not raise the limit. I changed the tests to build one sample per file and wrote the lesson into [`AGENTS.md`](../AGENTS.md). Fix the code, never the rule.
 

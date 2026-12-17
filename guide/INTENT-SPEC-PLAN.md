@@ -93,4 +93,4 @@ If the build shows the spec is wrong, fix the spec in the same change and note i
 
 ## Start with one change
 
-Pick one real change in your project, whatever its size. Take it through intent, spec, plan and build, reading every file. Do that two or three times. Only then add checks, hooks, CI, subagents, parallel sessions or cloud agents. Each of those makes a good loop faster. None of them fixes a muddled intent.
+Pick one real change in your project, whatever its size. Take it through intent, spec, plan and build, reading every file. Do that two or three times. Only then add checks, hooks, CI, subagents, parallel sessions or cloud agents. Each of those speeds up a loop that already works. Fix a muddled intent before you add any of them.
