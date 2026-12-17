@@ -36,15 +36,26 @@ Start at Level 1 to learn the loop. Add the safety nets (Level 2) once it feels 
 
 ## Read more
 
-The [`guide/`](guide/) folder explains the method. Delete it when you no longer need it (`START-HERE.md` shows how).
+The [`guide/`](guide/) folder explains the method. You do not need to read it. Open one page when a step points to it, and delete the folder when you are done (`START-HERE.md` shows how).
 
+**Understand the method**
 - [`guide/HOW-IT-WORKS.md`](guide/HOW-IT-WORKS.md): the map, and when to use which prompt.
-- [`guide/FILES.md`](guide/FILES.md): what every file means.
-- [`guide/GLOSSARY.md`](guide/GLOSSARY.md): Git, hooks, CI and other words, in plain language.
-- [`guide/WHEN-TO-USE-WHAT.md`](guide/WHEN-TO-USE-WHAT.md): subagents, parallel sessions and agent teams, and which to use when.
-- [`guide/SANDBOXING.md`](guide/SANDBOXING.md): limit what the agent can reach.
-- [`guide/SWAP-YOUR-TOOLS.md`](guide/SWAP-YOUR-TOOLS.md): replace any tool named here.
+- [`guide/INTENT-SPEC-PLAN.md`](guide/INTENT-SPEC-PLAN.md): what an intent, a spec and a plan are, and why you go back to the intent.
+- [`guide/PLAYBOOK.md`](guide/PLAYBOOK.md): every step and prompt, from idea to deployed product.
+- [`guide/HARNESS.md`](guide/HARNESS.md): how the files fit together around the agent.
+- [`guide/OTHER-LIFECYCLES.md`](guide/OTHER-LIFECYCLES.md): how this relates to the AWS, Google, OpenAI and Atlassian lifecycles.
 - [`guide/EXAMPLE-P2I-JOB-TRACKER.md`](guide/EXAMPLE-P2I-JOB-TRACKER.md): a real product I built with this method, with a link to its repo.
+
+**Run it safely, and choose your tools**
+- [`guide/LEVELS.md`](guide/LEVELS.md): what to turn on at each level.
+- [`guide/SANDBOXING.md`](guide/SANDBOXING.md): limit what the agent can reach.
+- [`guide/WHEN-TO-USE-WHAT.md`](guide/WHEN-TO-USE-WHAT.md): subagents, parallel sessions and agent teams, and which to use when.
+- [`guide/SWAP-YOUR-TOOLS.md`](guide/SWAP-YOUR-TOOLS.md): replace any tool named here.
+
+**Look something up**
+- [`guide/FILES.md`](guide/FILES.md): what every file means.
+- [`guide/COMMANDS.md`](guide/COMMANDS.md): Git and session commands, and when to use them.
+- [`guide/GLOSSARY.md`](guide/GLOSSARY.md): Git, hooks, CI and other words, in plain language.
 
 I explain the ideas step by step in my [AI SDLC series](https://pipeline2insights.substack.com/t/ai-sdlc) on Pipeline to Insights. Follow it to get each new part:
 - Part 1: [What coding agents are and what the evidence says](https://pipeline2insights.substack.com/p/introduction-to-ai-coding-agents-ai-sdlc) (30 November 2026)
