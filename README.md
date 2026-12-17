@@ -60,7 +60,3 @@ Inspired by Ed Donner's course, [*AI SDLC: The AI-Native Software Engineer in th
 Something confusing, a step that did not work, or a command that is out of date? Open an issue and say which file and step. Claude Code changes often, so reports of stale commands help most.
 
 To change something, open a pull request from a branch, keep it to one change and run `./check quick` first. Keep the repo tool-agnostic: a new tool belongs in [`guide/SWAP-YOUR-TOOLS.md`](guide/SWAP-YOUR-TOOLS.md) as an option, not in the main steps.
-
-## Licence
-
-MIT. See `LICENSE`.
