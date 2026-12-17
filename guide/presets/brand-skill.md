@@ -6,7 +6,7 @@
 
 A short file that tells the agent how your product should look and sound. Without it, each screen the agent builds is a fresh guess, and they drift apart. With it, the agent loads the file when it does visual or written work and keeps things consistent.
 
-It is not a brand guideline document for designers. It is a few lines the agent can follow.
+Keep it to a few lines the agent can follow. A full brand guideline document for designers is more than it needs.
 
 ## How to define your own
 
