@@ -25,13 +25,15 @@ These are not extra levels. They are ways to run the options above. Each was che
 | Feature | What it does | Notes |
 |---|---|---|
 | **Background sessions** | A subagent that Claude starts from your main conversation runs in the background by default (since Claude Code 2.1.198). `/fork` copies the conversation into a new background session | You keep working while it runs. Turn it off with `CLAUDE_CODE_FORK_SUBAGENT=0` if you want Claude to wait |
-| **Agent view** (`claude agents`) | One screen that lists all your background sessions | Use it when you have more than one running |
+| **Agent view** (`claude agents`) | One screen that lists all your background sessions | In research preview. Use it when you have more than one running |
 | **Cloud scheduled tasks** (`/schedule`, formerly called routines) | A cloud agent that starts on a schedule, a GitHub event or an API call | In research preview. See Cloud agents in the table above before you use it |
-| **Remote Control** (`claude remote-control`) | Steer a session on your own machine from your phone or the web | The docs carry no preview label. They do not say it left preview |
+| **Remote Control** (`claude remote-control`) | Steer a session on your own machine from your phone or the web | Out of research preview (the week 34 digest says so) |
 | **Ultra code review** (`/code-review ultra`) | A multi-agent review that runs in the cloud. `/ultrareview` is an alias | In research preview. You start it yourself, and it uses credits after the free runs |
+| **Dynamic workflows** | Claude writes a JavaScript script that runs many subagents at once. Start one with `/deep-research <question>` or by asking for a workflow. `/workflows` shows progress | No preview label. A run can use far more tokens than a normal conversation. A warning shows above 25 agents or about 1.5 million projected tokens, and it does not stop the run. It takes no input mid-run. Try it on one bounded job, such as research across many files, not on your main build |
+| **Claude Ship** | Agents that help get GitHub pull requests ready to merge: Code Review, PR Steward and Claude Approvals. [Official page](https://code.claude.com/docs/en/claude-ship) | Team and Enterprise plans, on GitHub, billed by usage. Code Review is generally available. PR Steward and Claude Approvals are in public beta. Code Review comments on the pull request and does not approve or block it. A person still reads the diff |
 | **Mods** | A plugin that changes how Claude Code looks and behaves | Not sandboxed. Read the Mods section in `guide/SANDBOXING.md` before you install one |
 
-`/ultraplan` was removed. Use plan mode instead.
+`/ultraplan` was removed (the commands page says so). Use plan mode instead. Older notes that call it a preview are out of date.
 
 ## How to choose
 
@@ -54,6 +56,23 @@ Start with shared definitions. A cloud agent needs an owner, its own access limi
 
 More agents do not replace review. Whoever steers the sessions is still the one who reads the diffs, so add a stream only while your review keeps up.
 
+### Also exists, and not covered here
+
+These are newer or more specialised. Status labels are from each feature's own docs page, read 17 December 2026. Read the page before you use one.
+
+| Feature | Status |
+|---|---|
+| Cross-session messaging (sessions message each other) | No label |
+| Nested subagents (up to five levels) and fork mode | No label |
+| Self-hosted environments (cloud sessions on your own infrastructure) | Public beta, Team and Enterprise |
+| Channels (Telegram, Discord, iMessage into a session) | Research preview |
+| Claude in Chrome | Generally available |
+| Computer use | CLI research preview, Desktop background mode beta |
+| Artifacts (live private pages from a session) | No label |
+| Monitor tool and self-paced `/loop` | No label |
+
+The full list is on the [What's new](https://code.claude.com/docs/en/whats-new) page.
+
 ## Keep your setup current
 
 - Read the [Claude Code release notes](https://code.claude.com/docs/en/changelog) before you update, and again when something stops working.
@@ -65,6 +84,6 @@ More agents do not replace review. Whoever steers the sessions is still the one 
 
 - Anthropic, "The AI-native SDLC playbook", 21 August 2026, the section on parallel sessions and subagents: https://claude.com/resources/articles/the-ai-native-sdlc-playbook
 - Claude Code docs, "Create custom subagents": https://code.claude.com/docs/en/sub-agents
-- Claude Code docs, agent view, scheduled tasks (routines), remote control, commands, changelog and "What's new": https://code.claude.com/docs/en/agent-view, https://code.claude.com/docs/en/routines, https://code.claude.com/docs/en/remote-control, https://code.claude.com/docs/en/commands, https://code.claude.com/docs/en/changelog and https://code.claude.com/docs/en/whats-new
+- Claude Code docs, agent view, scheduled tasks (routines), remote control, commands, changelog and "What's new": https://code.claude.com/docs/en/agent-view, https://code.claude.com/docs/en/routines, https://code.claude.com/docs/en/remote-control, https://code.claude.com/docs/en/commands, https://code.claude.com/docs/en/changelog, https://code.claude.com/docs/en/whats-new, https://code.claude.com/docs/en/workflows and https://code.claude.com/docs/en/claude-ship
 - Claude Code docs, "Orchestrate teams of Claude Code sessions", including "Compare with subagents": https://code.claude.com/docs/en/agent-teams
 - Claude Code docs, "Run parallel sessions with worktrees" (common workflows) and "Worktrees": https://code.claude.com/docs/en/common-workflows and https://code.claude.com/docs/en/worktrees
