@@ -20,31 +20,9 @@ The blocks below come from my harness engineering explainer (six slides), which 
 
 ## The blocks, the levels and the setups on one page
 
-Each block gets stronger as you move up the levels. Level 1 covers the first four blocks with files only. Level 2 adds enforcement, which means hooks, checks, CI and a sandbox. Level 3 adds scale and control for teams.
+![The seven parts of a harness: Context, Workflow, State, Sub-agents, Permissions, Observability and Self-improvement. Level 1 covers them with files, Level 2 enforces them, and Level 3 adds scale.](images/seven-blocks.png)
 
-```mermaid
-flowchart TB
-    C["Context<br/>AGENTS.md, spec, standards"]
-    W["Workflow<br/>intent, spec, plan, review"]
-    S["State<br/>STATUS.md, change folders, git"]
-    A["Sub-agents<br/>reviewer, second model"]
-    P["Permissions<br/>settings, hooks, sandbox"]
-    O["Observability<br/>checks, CI, session logs"]
-    I["Self-improvement<br/>IMPROVE.md"]
-    L1["Level 1: files and git only"]
-    L2["Level 2: hooks, checks, CI, /sandbox"]
-    L3["Level 3: worktrees, dev containers, cloud, managed settings"]
-    L1 --> C
-    L1 --> W
-    L1 --> S
-    L1 -.-> P
-    L2 --> A
-    L2 --> P
-    L2 --> O
-    L2 --> I
-    L3 --> A
-    L3 --> P
-```
+Each block gets stronger as you move up the levels. Level 1 covers every block with files and habits. Level 2 adds enforcement, which means hooks, checks, CI and a sandbox. Level 3 adds scale and control for teams.
 
 | Block | Level 1 | Level 2 | Level 3 |
 |---|---|---|---|

@@ -34,11 +34,7 @@ When the loop feels easy, add the harness. Open `guide/LEVELS.md`. It lists exac
 
 ## How the work flows
 
-```
-idea → Plan → Design → Build → Test → Deploy → Maintain
-       intent   spec     plan.md   checks    review     use it, note
-       .md      + look   + code    + UI      + merge    what to fix next
-```
+![How the work flows: Plan ends in intent.md, Design in spec.md, Build in plan.md and then the code, Test in passing checks, Deploy in a review and a merge, and Maintain in using it and noting what to fix next. What you find becomes the next intent, and a problem in the plan or spec sends you back to the intent.](guide/images/how-it-flows.png)
 
 Each stage ends with a file you read and approve before the next stage starts. The repo is the memory: the agent reads the files, not the chat history.
 
