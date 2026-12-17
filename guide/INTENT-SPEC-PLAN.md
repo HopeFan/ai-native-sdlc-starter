@@ -21,7 +21,7 @@ From a real problem or wish you already have. You do not invent it from nothing.
 - Something annoying you do by hand every week.
 - A bug you found while using the product.
 - A request from a user, a customer or your manager.
-- An idea from your notes for later (`docs/STATUS.md` keeps a list).
+- An idea from your notes for later ([`docs/STATUS.md`](../docs/STATUS.md) keeps a list).
 - A problem that came up in the last change. This is how the Maintain stage feeds the next Plan.
 
 ### How to write an intent in ten minutes
@@ -50,14 +50,14 @@ From the intent and the spec. Ask the agent to write the files it will change, t
 
 ### See a full example
 
-`guide/examples/` holds an invented example, one change from start to finish: [`intent.md`](examples/intent.md), [`spec-excerpt.md`](examples/spec-excerpt.md) and [`plan.md`](examples/plan.md). Copy the shape, not the content.
+[`guide/examples/`](examples/) holds an invented example, one change from start to finish: [`intent.md`](examples/intent.md), [`spec-excerpt.md`](examples/spec-excerpt.md) and [`plan.md`](examples/plan.md). Copy the shape, not the content.
 
 ## What each one is
 
 | | Intent | Spec | Plan |
 |---|---|---|---|
 | **Question it answers** | What do I want, and why? | What does the product do when this is done? | How will we build it, and prove it works? |
-| **Written in** | `docs/changes/<name>/intent.md` | `docs/spec.md` and `docs/specs/` | `docs/changes/<name>/plan.md` |
+| **Written in** | `docs/changes/<name>/intent.md` | [`docs/spec.md`](../docs/spec.md) and [`docs/specs/`](../docs/specs/) | `docs/changes/<name>/plan.md` |
 | **Contains** | Problem, outcome, constraints, what is not in this change, success criteria | The whole product as it will be after the change: terms, rules, behaviour | Files that change, order of work, risks, proof (the tests) |
 | **You** | Write it, with the agent asking questions | Read the diff. It is the design | Question it, then approve |
 | **Wins when files disagree** | First | Second | Third |
@@ -72,7 +72,7 @@ Do not patch around it in the plan. A plan that quietly disagrees with the inten
 
 ### Real examples from P2I Job Tracker
 
-P2I Job Tracker was built from start to finish with this method. Its notes (`docs/STATUS.md` in that project) record each time the intent moved.
+P2I Job Tracker was built from start to finish with this method. Its notes ([`docs/STATUS.md`](../docs/STATUS.md) in that project) record each time the intent moved.
 
 - **During planning (the first version).** Questioning the plan showed that its riskiest step was keeping a readable folder of files and the database in step as folders were renamed. The real need was to see exactly which CV and cover letter went with a job, next to the ad. So the intent changed: each file is kept once, under a fixed id that never changes, and the readable layout by company exists only in the export. The alternative, a file store plus a readable copy, was dropped because it stored every file twice.
 - **During design (multi-user accounts).** The intent changed twice, by the owner's choice. The database moved to a hosted one in the same change, so the per-user security rules could be built then. Sign-in used the host's service, with the session held by the backend. File storage and the deploy stayed for the next change.
@@ -89,7 +89,7 @@ None of these were failures. Each one was the method working: the files made the
 4. If the answer changes what you want, edit the intent first. Then redo the spec and plan so all three agree, and commit again.
 5. Start a new session and build from the plan.
 
-If the build shows the spec is wrong, fix the spec in the same change and note it in `docs/STATUS.md`.
+If the build shows the spec is wrong, fix the spec in the same change and note it in [`docs/STATUS.md`](../docs/STATUS.md).
 
 ## Start with one change
 

@@ -8,7 +8,7 @@
 - Change: `summary.py` (run the check first)
 - New: `tests/test_duplicates.py`
 - Change: `tests/test_summary.py`
-- Change: `docs/spec.md` (already updated in the Design step)
+- Change: [`docs/spec.md`](../../docs/spec.md) (already updated in the Design step)
 
 ## Order of work
 

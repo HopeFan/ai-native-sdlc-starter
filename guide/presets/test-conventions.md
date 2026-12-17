@@ -1,6 +1,6 @@
 # Test conventions (reuse in every product)
 
-Copy the parts you want into `docs/STANDARDS.md`, `AGENTS.md` and `docs/specs/testing.md`.
+Copy the parts you want into [`docs/STANDARDS.md`](../../docs/STANDARDS.md), [`AGENTS.md`](../../AGENTS.md) and [`docs/specs/testing.md`](../../docs/specs/testing.md).
 
 ## What to test, and where
 

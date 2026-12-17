@@ -61,7 +61,7 @@ Do not clear when you hit a usage limit mid-build. Wait for the reset and carry 
 
 ## Subagents, parallel sessions, teams and swarms
 
-`guide/WHEN-TO-USE-WHAT.md` explains each option and when to choose it. Short version:
+[`guide/WHEN-TO-USE-WHAT.md`](WHEN-TO-USE-WHAT.md) explains each option and when to choose it. Short version:
 
 - **Subagent:** a helper inside your session for one job. Add a file in `.claude/agents/`, or ask Claude to create one.
 - **Parallel sessions:** one worktree per task. `claude --worktree <name>` starts one, but it names the branch `worktree-<name>` and puts the folder under `.claude/worktrees/`. To keep branch name = folder name, use `git worktree add` as shown above.

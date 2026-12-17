@@ -1,6 +1,6 @@
 # Checks catalogue (reuse in every product)
 
-Pick the rows for your stack and put them in `checks.config.json` (and the pre-commit hook in `lefthook.yml`). The quality bar is the same whatever the stack. **Fix the code, never the rule**: no disable comments, ignores, exclusions or loosened thresholds. If a rule doesn't suit, ask the owner first.
+Pick the rows for your stack and put them in [`checks.config.json`](../../checks.config.json) (and the pre-commit hook in [`lefthook.yml`](../../lefthook.yml)). The quality bar is the same whatever the stack. **Fix the code, never the rule**: no disable comments, ignores, exclusions or loosened thresholds. If a rule doesn't suit, ask the owner first.
 
 | Concern | JS/TS | Python | Runs in |
 |---|---|---|---|
