@@ -107,12 +107,12 @@ git add . && git commit -m "Design: the spec"
 **6. Choose your tools.** Paste:
 
 ```
-Read the intent and docs/TECH_STACK.md. Propose a language and tools for this project, the
+Read the intent, docs/TECH_STACK.md and guide/presets/tech-stack-menu.md. Propose a language and tools for this project, the
 command that runs it, and the command that runs all the tests. Give a one-line reason for
 each. I will decide. Then fill in docs/TECH_STACK.md with my choices.
 ```
 
-Pick tools you can read and run. Then commit:
+Pick tools you can read and run. Then run the test command once, before you have any tests, to check that it starts on your machine. A runner that finds no tests may print a failure. That is fine. An error that says the command was not found, or a failing run with zero tests where you expected a pass, means the command is wrong, so fix it now (for Node, `node --test` is a common choice). Then commit:
 
 ```
 git add . && git commit -m "Design: tech stack"
@@ -152,7 +152,7 @@ Review the changes on this branch against docs/REVIEW.md. List problems by how s
 are. Do not change any files.
 ```
 
-Fix what matters. Then ask the agent to add three lines to `docs/STATUS.md`: what is done, what the review found, and what comes next. Commit and merge the branch into `main`:
+Fix what matters. `docs/IMPROVE.md` is for turning a repeated mistake into a rule, so skip it on your first change unless a mistake happened twice. Then ask the agent to add three lines to `docs/STATUS.md`: what is done, what the review found, and what comes next. Commit and merge the branch into `main`:
 
 ```
 git add . && git commit -m "Deploy: review fixes and status"
@@ -166,10 +166,11 @@ For your next change, make a new branch and a new folder with a new name.
 
 Read every file the agent writes before you move on. That is the one rule that matters.
 
-**12. Clean up when you are ready.** The `guide/` folder and this file explain the method and are not part of your project. When you no longer need them, delete them and replace `README.md` with a description of your own project:
+**12. Clean up when you are ready.** The `guide/` folder and this file explain the method and are not part of your project. When you no longer need them, delete them. The `README.md` also links to the guide and shows its images, so replace it with a few lines about your own project in the same step:
 
 ```
 rm -r guide START-HERE.md
+printf '# <your project name>\n\n<one sentence on what it does and how to run it>\n' > README.md
 git add . && git commit -m "Harness: remove the guide"
 grep -rn "guide/" .
 ```
