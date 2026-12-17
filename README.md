@@ -110,7 +110,7 @@ Hosting files, database and auth setup, and sample data. `guide/presets/tech-sta
   - Part 2: [Understanding the AI-Native Software Development Lifecycle](https://pipeline2insights.substack.com/p/ai-native-software-development-lifecycle), which compares five lifecycles (12 December 2026)
   - Related: [How to Prepare Your Codebase for AI Coding Agents](https://pipeline2insights.substack.com/p/how-to-prepare-your-codebase-for-ai-coding-agents) (24 October 2026)
   - More parts are on the way. Subscribe to follow them.
-- A product I built from start to finish with this method: P2I Job Tracker. `guide/EXAMPLE-P2I-JOB-TRACKER.md` shows how it went, and the repo link will be added once it is public. `guide/INTENT-SPEC-PLAN.md` uses real examples from it.
+- A product I built from start to finish with this method: P2I Job Tracker. `guide/EXAMPLE-P2I-JOB-TRACKER.md` shows how it went and links to the repo. `guide/INTENT-SPEC-PLAN.md` uses real examples from it.
 
 ## Credit
 
