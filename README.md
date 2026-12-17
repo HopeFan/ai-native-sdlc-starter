@@ -8,7 +8,7 @@ It works for any kind of project (a web app, a script, a data pipeline, a servic
 
 ## Who it is for
 
-You write code, whatever your title, and you have used an AI assistant but have not yet given it a structure. You need Git, some coding and a little system design. It suits one person on a side project as well as a team.
+You write code, whatever your title, and you have used an AI assistant but have not yet given it a structure. You need Git, some coding and a little system design. It suits one person on a side project as well as a team. New to software engineering or to the software development lifecycle (SDLC)? Read [Part 1 of my series](https://pipeline2insights.substack.com/p/introduction-to-ai-coding-agents-ai-sdlc) first, then come back.
 
 ## Start here
 
@@ -46,7 +46,7 @@ The [`guide/`](guide/) folder explains the method. Delete it when you no longer 
 - [`guide/SWAP-YOUR-TOOLS.md`](guide/SWAP-YOUR-TOOLS.md): replace any tool named here.
 - [`guide/EXAMPLE-P2I-JOB-TRACKER.md`](guide/EXAMPLE-P2I-JOB-TRACKER.md): a real product I built with this method, with a link to its repo.
 
-I explain the ideas step by step on [Pipeline to Insights](https://pipeline2insights.substack.com):
+I explain the ideas step by step in my [AI SDLC series](https://pipeline2insights.substack.com/t/ai-sdlc) on Pipeline to Insights. Follow it to get each new part:
 - Part 1: [What coding agents are and what the evidence says](https://pipeline2insights.substack.com/p/introduction-to-ai-coding-agents-ai-sdlc) (30 November 2026)
 - Part 2: [Understanding the AI-Native Software Development Lifecycle](https://pipeline2insights.substack.com/p/ai-native-software-development-lifecycle), which compares five lifecycles (12 December 2026)
 - Related: [How to Prepare Your Codebase for AI Coding Agents](https://pipeline2insights.substack.com/p/how-to-prepare-your-codebase-for-ai-coding-agents) (24 October 2026)
