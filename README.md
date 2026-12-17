@@ -2,7 +2,7 @@
 
 ![The six stages: Plan (intent.md), Design (spec.md), Build (plan.md), Test (checks), Deploy (review) and Maintain (next intent)](guide/images/readme-banner.png)
 
-A starter for building software with a coding agent. You write down what you want and why, agree it with the agent, and check each step before the next one starts. The agent reads your files, not your chat history, so the work stays on track.
+A starter for building software with a coding agent. You write down what you want and why, agree it with the agent, and check each step before the next one starts. The agent reads your files, not your chat history, so it does not drift from what you agreed or forget an earlier decision.
 
 It works for any kind of project (a web app, a script, a data pipeline, a service or an agent) and any language. It was written for Claude Code, and every tool named here is an example you can replace. The stages follow Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook): **Plan, Design, Build, Test, Deploy, Maintain**. This repo is my own arrangement of those ideas.
 
@@ -53,7 +53,7 @@ I explain the ideas step by step on [Pipeline to Insights](https://pipeline2insi
 
 ## Credit
 
-Inspired by Ed Donner's course, [*AI SDLC: The AI-Native Software Engineer in the Agentic Era*](https://www.udemy.com/course/ai-sdlc-the-ai-native-software-engineer-in-the-agentic-era/). The course teaches the method. This repo is my own write-up of it, built while doing the course project, so I could reuse it on other projects. If you want to learn the method properly, take the course.
+Inspired by Ed Donner's course, [*AI SDLC: The AI-Native Software Engineer in the Agentic Era*](https://www.udemy.com/course/ai-sdlc-the-ai-native-software-engineer-in-the-agentic-era/). The course teaches the method. This repo is my own write-up of it, built while doing the course project, so I could reuse it on other projects.
 
 ## Feedback and changes
 
