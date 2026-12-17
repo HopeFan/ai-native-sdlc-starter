@@ -8,7 +8,7 @@ This is how I used the method to build one application, start to finish. It is o
 
 I used Claude Code to write the code. I wrote the intent, the specs and the plans, set the rules and checks, and reviewed what it produced.
 
-Repository: *(link to add once it is public)*
+Repository: [HopeFan/P2IJobTracker](https://github.com/HopeFan/P2IJobTracker)
 
 ## How it went
 
