@@ -1,0 +1,16 @@
+{
+  "name": "product-template",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs full",
+    "check:quick": "node scripts/check.mjs quick",
+    "format": "prettier --write --ignore-unknown .",
+    "test": "echo \"Replace with your unit + end-to-end test commands (harness phase)\" && exit 1",
+    "prepare": "lefthook install"
+  },
+  "devDependencies": {
+    "lefthook": "^1.10.0",
+    "prettier": "^3.4.0"
+  }
+}

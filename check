@@ -1,0 +1,6 @@
+#!/bin/sh
+# The one command for your checks:  ./check quick   or   ./check full
+# Hooks, CI and the docs all call this file. It runs the list in checks.config.json.
+# The runner is Node (scripts/check.mjs). To use another runner, change only this file.
+# On Windows without a shell, run:  node scripts/check.mjs quick
+exec node "$(dirname "$0")/scripts/check.mjs" "$@"

@@ -1,0 +1,24 @@
+# Git hooks. `npm install` sets them up (the "prepare" script runs `lefthook install`).
+#
+# Before each commit: format the staged files and add the changes to the commit, then lint,
+# type-check and look for secrets. Tests are left to `./check full`, so committing stays quick.
+# Never skip with --no-verify. CI runs the same secret scan, so a skipped hook still fails there.
+
+pre-commit:
+  piped: true
+  jobs:
+    - name: format
+      run: npx prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+
+    # Add one job per tool in your stack, for example:
+    #   eslint:      glob "*.{js,ts,tsx}"  run: npx eslint --max-warnings=0 {staged_files}
+    #   ruff:        glob "*.py"           run: uv run ruff check {staged_files}
+    #   types:       run: npx tsc --noEmit
+
+    - name: secrets
+      run: >-
+        if ! command -v gitleaks > /dev/null; then
+        echo "The secrets check needs gitleaks. Install it: https://github.com/gitleaks/gitleaks#installing";
+        exit 1; fi;
+        gitleaks git --pre-commit --staged --redact --no-banner --verbose

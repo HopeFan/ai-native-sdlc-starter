@@ -1,0 +1,4 @@
+# Tests the agent may run but may not edit.
+# Lock a test after you have seen it fail for the right reason. One path per line.
+# A folder locks everything inside it. Example:  tests/test_orders.py
+# Unlock a test by deleting its line. The agent cannot edit this file.

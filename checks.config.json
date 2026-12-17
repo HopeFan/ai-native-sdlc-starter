@@ -1,0 +1,14 @@
+{
+  "_help": "Edit these lists at the harness step. quick = checks as you go. full = quick plus the slow ones. Fix the code, never loosen a rule. Typical entries are in guide/presets/checks-catalog.md.",
+  "quick": [
+    {
+      "name": "hook scripts",
+      "run": "node --test scripts/agent-hooks.test.mjs"
+    },
+    {
+      "name": "secrets (gitleaks)",
+      "run": "gitleaks dir --redact --no-banner ."
+    }
+  ],
+  "full": []
+}
