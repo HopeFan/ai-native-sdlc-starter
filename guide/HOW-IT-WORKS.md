@@ -14,7 +14,7 @@ You work in six stages. Each stage ends with a file you read, fix and commit bef
 flowchart LR
     A["Plan<br/>intent.md"] --> B["Design<br/>spec.md"]
     B --> C["Build<br/>plan.md, then code"]
-    C --> D["Test<br/>checks and UI check"]
+    C --> D["Test<br/>checks pass"]
     D --> E["Deploy<br/>review, then merge"]
     E --> F["Maintain<br/>use it, note fixes"]
     F -. "a problem becomes the next intent" .-> A
@@ -48,7 +48,7 @@ flowchart TB
 | Start a new product | `guide/PLAYBOOK.md` phases A, B, C | Intent, rules, first working version |
 | Add a feature | `guide/PLAYBOOK.md` phase D | A branch, `intent.md`, spec change, `plan.md`, code, a review, a merge |
 | Choose how it looks (only if your project has screens or visible output) | `guide/PLAYBOOK.md` step C2 and `guide/presets/brand-skill.md` | A style guide you define, in your own words |
-| Test it | `guide/PLAYBOOK.md` steps C5 and D5 | One command that runs every check, plus a UI check |
+| Test it | `guide/PLAYBOOK.md` steps C5 and D5 | One command that runs every check (add a UI check for a web app) |
 | Get an independent review | `docs/REVIEW.md` and `docs/INDEPENDENT_REVIEW.md` | A review from a fresh agent, and a second opinion from another company's model |
 | Fix a bug or keep it running | `guide/PLAYBOOK.md` section 10 (recovery prompts) and step C7 | Root cause, a test that fails without the fix, then the fix |
 | Run several agents at once | `guide/WHEN-TO-USE-WHAT.md` and `guide/PLAYBOOK.md` phase E | Parallel sessions, one branch each |
