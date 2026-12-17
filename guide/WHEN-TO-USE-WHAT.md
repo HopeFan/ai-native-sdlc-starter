@@ -14,7 +14,7 @@ Start with one session. Add the next option only when you hit the problem it sol
 | **Subagent** | A helper inside your session, with its own context window and its own list of allowed tools. It returns a summary | A side job would fill your main chat with search results, logs or file contents, or the same job comes up again and again (a reviewer, a verifier, a researcher) | Lower. The helper's work is summarised back. It still counts toward your usage limits |
 | **Parallel sessions in worktrees** | Several full sessions, each in its own checkout (worktree) on its own branch. They know nothing about each other, and you steer them | You have independent tasks that touch different files, and you can review each result properly | You review every stream. Two or three sessions is a sensible start. The limit is how many streams you can review well |
 | **Agent team** | One lead session plus teammates that share a task list and message each other | Research and review from several angles, new modules owned by separate teammates, or debugging with competing theories | Higher. Each teammate is a separate session. Experimental, off by default, with known limits around resuming sessions and shutting down |
-| **Cloud agents** (not included here) | Agents on a cloud computer that pick up issues | You already trust your checks and reviews and want work to run without your laptop | Last, and with care. Untrusted issue text and write access to your repository are a dangerous mix. See `guide/PLAYBOOK.md` phase F |
+| **Cloud agents** (not included here) | Agents on a cloud computer that pick up issues | You already trust your checks and reviews and want work to run without your laptop | Last, and with care. Untrusted issue text and write access to your repository are a dangerous mix. See [`guide/PLAYBOOK.md`](PLAYBOOK.md) phase F |
 
 People often call parallel sessions and agent teams a "swarm". The Claude Code docs use the terms above, so use those when you search.
 
@@ -22,7 +22,7 @@ People often call parallel sessions and agent teams a "swarm". The Claude Code d
 
 1. **Use one session** until your rules file, test command and review steps work.
 2. **Add a subagent** the first time you notice the same helper job twice. This repo ships two: `.claude/agents/reviewer.md` and `.claude/agents/ui-check.md`. Copy one to make your own.
-3. **Add parallel sessions** when you have a second task that does not touch the first one's files. Use the plan from the Build stage to see where the work is independent. Tasks that share files stay in one session, one after another. `guide/PLAYBOOK.md` phase E has the steps.
+3. **Add parallel sessions** when you have a second task that does not touch the first one's files. Use the plan from the Build stage to see where the work is independent. Tasks that share files stay in one session, one after another. [`guide/PLAYBOOK.md`](PLAYBOOK.md) phase E has the steps.
 4. **Try an agent team** only for research and review, or when teammates need to challenge each other. For sequential work or edits to the same file, a single session or subagents work better.
 
 ### Two kinds of shared agent (teams, Level 3)
@@ -35,7 +35,7 @@ People often call parallel sessions and agent teams a "swarm". The Claude Code d
 | Identity | Works as whoever runs it | Works under its own name |
 | Examples | The reviewer subagent in this kit | An agent that takes requests in a chat tool, or reviews every pull request |
 
-Start with shared definitions. A cloud agent needs an owner, its own access limits and a record of what it did. See `guide/SANDBOXING.md` before you run one.
+Start with shared definitions. A cloud agent needs an owner, its own access limits and a record of what it did. See [`guide/SANDBOXING.md`](SANDBOXING.md) before you run one.
 
 More agents do not replace review. Whoever steers the sessions is still the one who reads the diffs, so add a stream only while your review keeps up.
 

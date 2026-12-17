@@ -5,23 +5,23 @@ Everything named in this repo is an example. The method (intent, spec, plan, che
 | Part | What this repo uses | Other choices |
 |---|---|---|
 | Coding agent | Claude Code | Any coding agent that can read your files and run commands. Check how yours reads its rules file |
-| Rules file | `AGENTS.md` | `CLAUDE.md`, or whatever file your agent reads |
-| Project folder layout | `docs/` with intent, spec and plan | Keep the same ideas in your own folder names |
+| Rules file | [`AGENTS.md`](../AGENTS.md) | `CLAUDE.md`, or whatever file your agent reads |
+| Project folder layout | [`docs/`](../docs/) with intent, spec and plan | Keep the same ideas in your own folder names |
 | Secret scanning | gitleaks | TruffleHog, detect-secrets, or your host's built-in scanning |
 | Pre-commit checks | lefthook | pre-commit, husky, or plain git hooks |
 | CI | GitHub Actions | GitLab CI, CircleCI, or any CI you already use |
-| Check command | `./check`, which runs `checks.config.json` through `scripts/check.mjs` (Node) | Edit only the `check` file to call a Makefile, `just`, `uv run`, a Python script or anything else. Hooks, CI and docs all call `./check`, so nothing else changes |
-| Hook scripts | `scripts/agent-*.mjs` (Node) | Rewrite them in Python or shell. They read one JSON object from stdin and print one JSON reply. `scripts/agent-hooks.test.mjs` shows the expected behaviour |
-| `package.json` | Kept only as a shortcut for `npm run check` | Delete it if your project does not use Node. Level 2 does not need it, except for lefthook, which you can replace |
+| Check command | `./check`, which runs [`checks.config.json`](../checks.config.json) through [`scripts/check.mjs`](../scripts/check.mjs) (Node) | Edit only the `check` file to call a Makefile, `just`, `uv run`, a Python script or anything else. Hooks, CI and docs all call `./check`, so nothing else changes |
+| Hook scripts | `scripts/agent-*.mjs` (Node) | Rewrite them in Python or shell. They read one JSON object from stdin and print one JSON reply. [`scripts/agent-hooks.test.mjs`](../scripts/agent-hooks.test.mjs) shows the expected behaviour |
+| [`package.json`](../package.json) | Kept only as a shortcut for `npm run check` | Delete it if your project does not use Node. Level 2 does not need it, except for lefthook, which you can replace |
 | Browser checks (web apps only) | A UI-check subagent and the Playwright MCP server | Cypress, Selenium or manual checks |
-| Language and stack | Whatever you choose in `docs/TECH_STACK.md` | Anything |
-| Plugins and MCP servers | Optional. See `guide/presets/plugins-and-mcp.md` | None, or others that suit you |
+| Language and stack | Whatever you choose in [`docs/TECH_STACK.md`](../docs/TECH_STACK.md) | Anything |
+| Plugins and MCP servers | Optional. See [`guide/presets/plugins-and-mcp.md`](presets/plugins-and-mcp.md) | None, or others that suit you |
 | Style guide | The optional brand skill, which you define yourself | None, or your company's own |
 | Second-model review | A model from another company | Any independent reviewer, human or model |
 
 ## How to swap one
 
-1. Find the file that names the tool (for example `lefthook.yml` for pre-commit checks).
+1. Find the file that names the tool (for example [`lefthook.yml`](../lefthook.yml) for pre-commit checks).
 2. Ask your agent: "Replace <tool> with <other tool> in this project, keep the same checks, and tell me what changed."
 3. Run your test command and read the diff before you commit.
 

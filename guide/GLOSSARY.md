@@ -15,7 +15,7 @@ You do not need to know these words to start. Come back when one comes up.
 | **CI** | A computer in the cloud that runs your checks every time you push. It is the last safety net before a merge. Level 2. |
 | **Subagent** | A helper the agent starts for one job, with its own memory and a short list of allowed tools. It reports back. |
 | **Worktree** | A second copy of your project folder on its own branch, so two agents can work at the same time without clashing. |
-| **Rules file** | `AGENTS.md`. The agent reads it at the start of every session. |
+| **Rules file** | [`AGENTS.md`](../AGENTS.md). The agent reads it at the start of every session. |
 | **Spec** | A written description of what the product does today. |
 | **Intent** | A short note on what you want to change and why, before any design or code. |
 | **Harness** | Everything around the agent that keeps its work on track: rules, checks, hooks, review. |

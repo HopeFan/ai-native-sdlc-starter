@@ -1,6 +1,6 @@
 # Example: a web app stack
 
-One worked example of a filled-in `docs/TECH_STACK.md`, for a web app (React and Python, with a hosted database). **Your stack can be anything.** Use this to see what a finished file looks like, then write your own.
+One worked example of a filled-in [`docs/TECH_STACK.md`](../../docs/TECH_STACK.md), for a web app (React and Python, with a hosted database). **Your stack can be anything.** Use this to see what a finished file looks like, then write your own.
 
 This project will use the following high level technical stack:
 
@@ -19,7 +19,7 @@ This project will use the following high level technical stack:
 - **The local copy** runs on your own computer with `npm run dev`. Its data is in a SQLite file, with the sample data and made-up teammates to sign in as. It needs neither the hosted database nor the internet (apart from any LLM feature), and nothing done in it reaches shared data. It's where the app is built and tried out.
 - **The shared app** is the team's: hosted, with its data in Postgres and real sign-in. `npm start` builds the frontend and runs it the way the host does, against the real database. Its settings are environment variables in `.env` on your computer and in the host's settings, for example `DATABASE_URL`, `<AUTH_URL>`, `<AUTH_PUBLISHABLE_KEY>`.
 
-## Commands (default; they're npm scripts in a root `package.json`, with `frontend/` as an npm workspace, so they work the same on Mac, Linux and Windows)
+## Commands (default; they're npm scripts in a root [`package.json`](../../package.json), with `frontend/` as an npm workspace, so they work the same on Mac, Linux and Windows)
 
 - `npm run dev` fetches whatever is missing on the first run, then starts the local copy's backend and frontend together and prints the app's address
 - `npm start` builds the frontend and runs the shared app on your own computer the way the host does
@@ -30,7 +30,7 @@ This project will use the following high level technical stack:
 - GitHub Actions runs gitleaks and then `npm run check:quick` on every push, to any branch, so the end-to-end tests run only on your own computer
 - `npm run seed` resets the local copy's database to the sample data, after asking
 - `npm run empty` empties the local copy's database, after asking. Neither ever touches the hosted database.
-- `docs/STATUS.md` says how to run the app
+- [`docs/STATUS.md`](../../docs/STATUS.md) says how to run the app
 
 ## Testing (default)
 
@@ -38,11 +38,11 @@ This project will use the following high level technical stack:
 2. Unit tests for the backend, using pytest
 3. End-to-end tests of the whole app in a browser, in `e2e/`, using Playwright Test with the installed Google Chrome. CI leaves them out. They start the app themselves, so `npm test` needs nothing else running.
 
-Unit test coverage of at least 80%. Every unit test runs in under a second. The tests use SQLite databases of their own and never touch the hosted database, so running them never changes your data, and CI needs no secrets. Details: `guide/presets/test-conventions.md`.
+Unit test coverage of at least 80%. Every unit test runs in under a second. The tests use SQLite databases of their own and never touch the hosted database, so running them never changes your data, and CI needs no secrets. Details: [`guide/presets/test-conventions.md`](test-conventions.md).
 
 ## Quality tools (default)
 
-Prettier and ESLint (recommended TypeScript, React Hooks and accessibility rules), ruff format and ruff check, a maximum cyclomatic complexity of 15 (ESLint `complexity`, ruff `C901`), tsc for the frontend and ty for the backend, gitleaks (allowing only the git-ignored `.env`). Details: `guide/presets/checks-catalog.md`.
+Prettier and ESLint (recommended TypeScript, React Hooks and accessibility rules), ruff format and ruff check, a maximum cyclomatic complexity of 15 (ESLint `complexity`, ruff `C901`), tsc for the frontend and ty for the backend, gitleaks (allowing only the git-ignored `.env`). Details: [`guide/presets/checks-catalog.md`](checks-catalog.md).
 
 ## Standing safety rules (default)
 
@@ -54,4 +54,4 @@ Prettier and ESLint (recommended TypeScript, React Hooks and accessibility rules
 
 ## Hosting notes (default if Render + Supabase)
 
-One web service described by `render.yaml`, where the backend serves the built frontend and the API. The host deploys `main` each time CI passes. Set the region next to the database, the time zone and the runtime version explicitly, and leave out a `branch:` line. Use the database's IPv4 session pooler string, with a letters-and-numbers password. Secrets are entered in the host, not in the file. See `guide/presets/tech-stack-menu.md`.
+One web service described by `render.yaml`, where the backend serves the built frontend and the API. The host deploys `main` each time CI passes. Set the region next to the database, the time zone and the runtime version explicitly, and leave out a `branch:` line. Use the database's IPv4 session pooler string, with a letters-and-numbers password. Secrets are entered in the host, not in the file. See [`guide/presets/tech-stack-menu.md`](tech-stack-menu.md).

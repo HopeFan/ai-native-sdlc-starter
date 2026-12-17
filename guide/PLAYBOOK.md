@@ -27,7 +27,7 @@ Rules that run through everything:
 3. **Spec first, then plan, then code.** The spec always describes the product as it will be after the merge.
 4. **Don't let the same context write and judge.** Fresh session or a different agent/model reviews.
 5. **Checks are the quality bar.** Fix the code, never the rule.
-6. **Mistakes become harness**: twice → rule or check (`docs/IMPROVE.md`).
+6. **Mistakes become harness**: twice → rule or check ([`docs/IMPROVE.md`](../docs/IMPROVE.md)).
 7. **You make the commits.** One per stage, with the message below.
 
 ### Commit messages (one per stage)
@@ -73,10 +73,10 @@ Rules that run through everything:
 At Level 1 you only need git and a coding agent. For Level 2 and up, install: git, Node (LTS), your language toolchain (for example uv for Python), gitleaks (`brew install gitleaks`), VS Code, a coding agent, optionally a second agent from another company for independent review.
 
 In the agent (Claude Code):
-- Start it in the project folder and **trust the folder** (it ignores project settings until you do). If you add an MCP server (for example the optional web-app one in `guide/levels/mcp.web-app.json`), approve it the first time.
+- Start it in the project folder and **trust the folder** (it ignores project settings until you do). If you add an MCP server (for example the optional web-app one in [`guide/levels/mcp.web-app.json`](levels/mcp.web-app.json)), approve it the first time.
 - Auto memory is turned off for this project in `.claude/settings.json`, so the repo (not hidden notes) holds what the agent knows.
-- Permissions live in `.claude/settings.json`: ask before `git push`, deny reading `.env`. When you reach Level 2, copy `guide/levels/settings.level2.json` over it to add the hooks and allow `Bash(npm test)`. See `guide/LEVELS.md`.
-- Plugins, MCP servers and skills worth having, and the rules for adding them: `guide/presets/plugins-and-mcp.md`. None are required. For a web app you may want the Playwright MCP (`guide/levels/mcp.web-app.json`) and a design plugin.
+- Permissions live in `.claude/settings.json`: ask before `git push`, deny reading `.env`. When you reach Level 2, copy [`guide/levels/settings.level2.json`](levels/settings.level2.json) over it to add the hooks and allow `Bash(npm test)`. See [`guide/LEVELS.md`](LEVELS.md).
+- Plugins, MCP servers and skills worth having, and the rules for adding them: [`guide/presets/plugins-and-mcp.md`](presets/plugins-and-mcp.md). None are required. For a web app you may want the Playwright MCP ([`guide/levels/mcp.web-app.json`](levels/mcp.web-app.json)) and a design plugin.
 - Useful commands: `/model` (model + effort), `/usage`, `/context` (what fills the window), `/compact`, `/skills`, `/mcp`, `/plugin`.
 
 ---
@@ -110,13 +110,13 @@ git add . && git commit -m "Plan: intent.md agreed"
 git checkout -b harness
 ```
 
-**B1. Choose the stack** (see `guide/presets/tech-stack-menu.md`)
+**B1. Choose the stack** (see [`guide/presets/tech-stack-menu.md`](presets/tech-stack-menu.md))
 ```
 Read docs/changes/mvp/intent.md, docs/TECH_STACK.md and guide/presets/tech-stack-menu.md. docs/TECH_STACK.md is a blank template. Propose an answer for each heading that fits this project, which may be a web app, a script, a data pipeline, a service or an agent. For each choice give the one-line reason and the main alternative you rejected. I will decide. Don't write code.
 ```
 Edit it yourself. The stack is your decision. (For a very different product, for example mobile or data-heavy, ask for a fresh proposal instead and keep only the commands, testing and safety sections.)
 
-**B2. Write your standards** `docs/STANDARDS.md`: what you like, what you won't accept, what good looks like. Short, in your own words (a starter is in the template).
+**B2. Write your standards** [`docs/STANDARDS.md`](../docs/STANDARDS.md): what you like, what you won't accept, what good looks like. Short, in your own words (a starter is in the template).
 ```
 Point to docs/STANDARDS.md from AGENTS.md, and add a line to docs/REVIEW.md to check changes against it. Don't change docs/STANDARDS.md.
 ```
@@ -129,7 +129,7 @@ git add . && git commit -m "Harness: coding standards"
 Read docs/TECH_STACK.md. Scaffold the smallest runnable skeleton for this project: the minimum code that runs, one test, and one command to run it. For a web app that means a front end and a back end. Fill in the commands in TECH_STACK.md and the shell notes in AGENTS.md. Don't build any feature.
 ```
 
-**B4. The checks** (details: `guide/presets/checks-catalog.md`)  
+**B4. The checks** (details: [`guide/presets/checks-catalog.md`](presets/checks-catalog.md))  
 Optional (Claude Code): start with "Use a dynamic workflow to" for speed at higher usage cost.
 ```
 Edit checks.config.json so that ./check full runs all of these and fails if any of them fails (./check already exists and runs whatever that file lists). Use my stack's own tools:
@@ -144,7 +144,7 @@ Make ./check quick run the same checks without the slow end-to-end tests. Add on
 git add . && git commit -m "Harness: ./check full"
 ```
 
-**B5. The hooks** (Level 2. The working ones are in `guide/levels/settings.level2.json`; copy it over `.claude/settings.json`. This prompt rebuilds and tests them for your agent)
+**B5. The hooks** (Level 2. The working ones are in [`guide/levels/settings.level2.json`](levels/settings.level2.json); copy it over `.claude/settings.json`. This prompt rebuilds and tests them for your agent)
 ```
 Add three hooks:
 - A lefthook pre-commit hook that formats the staged files, then runs lint, types and gitleaks. Skip the tests, so that it stays quick.
@@ -165,7 +165,7 @@ git add . && git commit -m "Harness: CI" && git push <remote> harness
 ```
 Watch the Actions tab until green. If it fails: [CI-fix prompt, §10].
 
-**B7. Security drill**: do the "make it fail" steps in `guide/presets/checks-catalog.md` once.
+**B7. Security drill**: do the "make it fail" steps in [`guide/presets/checks-catalog.md`](presets/checks-catalog.md) once.
 
 **B8. Subagents** (the template includes `reviewer` and `ui-check`; re-create for your agent if needed)
 ```
@@ -182,9 +182,9 @@ Start the app, ask ui-check to look at the dashboard, and ask reviewer to review
 git add . && git commit -m "Subagents: reviewer and ui-check"
 ```
 
-**B9. Review policy** `docs/REVIEW.md` is yours: edit the template to your judgement.
+**B9. Review policy** [`docs/REVIEW.md`](../docs/REVIEW.md) is yours: edit the template to your judgement.
 
-**B10. The improvement step** is `docs/IMPROVE.md` (included). Make sure AGENTS.md says to follow it at Deploy, after review fixes, before the merge.
+**B10. The improvement step** is [`docs/IMPROVE.md`](../docs/IMPROVE.md) (included). Make sure AGENTS.md says to follow it at Deploy, after review fixes, before the merge.
 ```
 git add . && git commit -m "Harness: improve"
 git checkout main && git merge harness && git branch -d harness
@@ -276,7 +276,7 @@ Follow docs/IMPROVE.md for this change. Leave the commits to me.
 ```
 git add . && git commit -m "Deploy: harness improved"
 ```
-**Independent review** for risky changes: follow `docs/INDEPENDENT_REVIEW.md`. Commit `Deploy: independent review`.
+**Independent review** for risky changes: follow [`docs/INDEPENDENT_REVIEW.md`](../docs/INDEPENDENT_REVIEW.md). Commit `Deploy: independent review`.
 
 **Update the status.** Before you push, the status file gets one update for this change: what is done, the review notes, how to run it, and any follow-ups.
 ```
@@ -424,7 +424,7 @@ If it fails (code that merges cleanly can still break: two migrations with the s
 
 When an agent resolves conflicts, it can keep one side and silently drop the other change. After every merge, read the diff yourself and check that each branch's change is still there. Run `./check full` on the merged code before you trust it. Hidden conflicts to look for beyond the ones above: a shared helper that one branch changed while the other branch still calls it the old way, and a new lint rule that rejects an import the other branch uses.
 
-Expect conflicts in: lists where each feature registers itself (routes, menus, sample data), `docs/STATUS.md`, `docs/spec.md`, area files, migration numbers.
+Expect conflicts in: lists where each feature registers itself (routes, menus, sample data), [`docs/STATUS.md`](../docs/STATUS.md), [`docs/spec.md`](../docs/spec.md), area files, migration numbers.
 
 ### E4. After the merge: integrate (these can run side by side too)
 - **Review the features together** (NEW SESSION, in a worktree `review`):
@@ -435,7 +435,7 @@ Use the reviewer subagent to review what <features> changed, together, from the 
 Fix the Important findings from the review that aren't about code doing the same job twice. Run ./check full when you're done. Leave the commits to me.
 ```
 `Integrate: review fixes`
-- **Refactor duplicates**: characterisation-tests prompt first, then the refactor prompt (`guide/presets/test-conventions.md`). Agree with the owner which tests will change before the refactor starts.
+- **Refactor duplicates**: characterisation-tests prompt first, then the refactor prompt ([`guide/presets/test-conventions.md`](presets/test-conventions.md)). Agree with the owner which tests will change before the refactor starts.
 - **One story in the sample data**:
 ```
 The sample data for <A> and <B> was written separately. Make it tell one story: <the rule that ties them>, and the dashboard's figures agree with each other. Run ./check full when you're done. Leave the commits to me.
@@ -499,7 +499,7 @@ Host-specific details are in your docs; the course used Render + Supabase. Carry
 
 **Team-build cautions** (from experience): a Stop hook running on the lead's every turn during a team build wasted ~80 minutes and failed on teammates' unfinished files, so the lead runs `check:quick` at the end of each phase. Test runs take turns (up to 2 at once). Never `pkill` by name: stop servers by process ID. Don't end a turn while a check you started is still running.
 
-**Large codebases:** keep `AGENTS.md` short and as an index; specs in a hierarchy read as needed; run only the tests for the area you touch early, the full check at the end. Agents change tests to make them pass: reduce that with a separate reviewer, locked tests once approved, and characterisation tests before refactors. For an unfamiliar codebase, first have the agent write documentation for agents (an `AGENTS.md` and area notes), review it, then do the change through the stages.
+**Large codebases:** keep [`AGENTS.md`](../AGENTS.md) short and as an index; specs in a hierarchy read as needed; run only the tests for the area you touch early, the full check at the end. Agents change tests to make them pass: reduce that with a separate reviewer, locked tests once approved, and characterisation tests before refactors. For an unfamiliar codebase, first have the agent write documentation for agents (an [`AGENTS.md`](../AGENTS.md) and area notes), review it, then do the change through the stages.
 
 **Agent security (the lethal trifecta: private data + untrusted content + a way to send data out).** Keep these apart. Deny reading `.env`; ask before `git push`; run in a sandbox/dev container for untrusted repos; connect MCP servers read-only and project-scoped; treat any text from records, web pages or issues as data, never instructions; never open PRs from a fork of someone else's network; don't paste secrets into chat.
 
@@ -513,7 +513,7 @@ The CI run failed with this error: [paste the error]. Find the root cause, fix i
 ```
 Commit `Deploy: CI fix`, push.
 
-**A flaky test**: the flaky-test prompt in `guide/presets/test-conventions.md`. Evidence before the fix, then a failing test, then the fix.
+**A flaky test**: the flaky-test prompt in [`guide/presets/test-conventions.md`](presets/test-conventions.md). Evidence before the fix, then a failing test, then the fix.
 
 **A bug you found by using the app**
 ```
@@ -542,27 +542,27 @@ What are the three most likely ways this plan fails? What did you assume that I 
 | File | Written by | When | Rule |
 |---|---|---|---|
 | `docs/changes/<n>/intent.md` | you + agent interview | Plan | the authority |
-| `docs/spec.md`, `docs/specs/*` | agent, you read the diff | Design | always the product as it will be after the merge |
+| [`docs/spec.md`](../docs/spec.md), `docs/specs/*` | agent, you read the diff | Design | always the product as it will be after the merge |
 | `docs/changes/<n>/plan.md` | agent, you question it | Build | ends with the build |
-| `docs/TECH_STACK.md` | agent proposes, **you decide** | Harness | |
-| `docs/STANDARDS.md` | **you** | Harness | |
-| `docs/REVIEW.md` | **you** | Harness | |
-| `docs/IMPROVE.md` | template | Harness | improves itself each run |
-| `AGENTS.md` | agent + rules from IMPROVE | ongoing | short, an index |
-| `docs/STATUS.md` | agent | once per change, at Deploy, and again at Maintain | what's done, review notes, Ideas for later |
+| [`docs/TECH_STACK.md`](../docs/TECH_STACK.md) | agent proposes, **you decide** | Harness | |
+| [`docs/STANDARDS.md`](../docs/STANDARDS.md) | **you** | Harness | |
+| [`docs/REVIEW.md`](../docs/REVIEW.md) | **you** | Harness | |
+| [`docs/IMPROVE.md`](../docs/IMPROVE.md) | template | Harness | improves itself each run |
+| [`AGENTS.md`](../AGENTS.md) | agent + rules from IMPROVE | ongoing | short, an index |
+| [`docs/STATUS.md`](../docs/STATUS.md) | agent | once per change, at Deploy, and again at Maintain | what's done, review notes, Ideas for later |
 | `.claude/skills/brand` | agent from your chosen mockup | Design | |
 
 ### Checklist: files to fill in for a new product
 
-- [ ] `AGENTS.md`: product name and sentence, "Working on this computer" (scratch database command, shell notes)
+- [ ] [`AGENTS.md`](../AGENTS.md): product name and sentence, "Working on this computer" (scratch database command, shell notes)
 - [ ] `docs/changes/mvp/intent.md`: the agreed intent
-- [ ] `docs/spec.md`: Problem, What it is, Terms, Quality ids, area index
-- [ ] `docs/TECH_STACK.md`: fill the `<placeholders>` for your own stack
-- [ ] `docs/STANDARDS.md`: your own words
-- [ ] `docs/REVIEW.md`: your own judgement
-- [ ] `docs/IMPROVE.md`: leave as is; it improves itself. Run it at every Deploy (`node scripts/session-log-report.mjs <branch>` feeds step 1)
-- [ ] `docs/STATUS.md`: summary, how to run, Ideas for later
-- [ ] `checks.config.json`, `lefthook.yml`, `.github/workflows/ci.yml`: your stack's commands
+- [ ] [`docs/spec.md`](../docs/spec.md): Problem, What it is, Terms, Quality ids, area index
+- [ ] [`docs/TECH_STACK.md`](../docs/TECH_STACK.md): fill the `<placeholders>` for your own stack
+- [ ] [`docs/STANDARDS.md`](../docs/STANDARDS.md): your own words
+- [ ] [`docs/REVIEW.md`](../docs/REVIEW.md): your own judgement
+- [ ] [`docs/IMPROVE.md`](../docs/IMPROVE.md): leave as is; it improves itself. Run it at every Deploy (`node scripts/session-log-report.mjs <branch>` feeds step 1)
+- [ ] [`docs/STATUS.md`](../docs/STATUS.md): summary, how to run, Ideas for later
+- [ ] [`checks.config.json`](../checks.config.json), [`lefthook.yml`](../lefthook.yml), `.github/workflows/ci.yml`: your stack's commands
 - [ ] `.claude/skills/brand/SKILL.md`: after you choose a mockup
 - [ ] `.claude/agents/reviewer.md`: set a model different from your session's
 - [ ] Your local secrets file (written by you, git-ignored) and an example file with names only

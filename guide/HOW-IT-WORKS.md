@@ -32,11 +32,11 @@ flowchart TB
     SC["scripts/ and checks.config.json<br/>Level 2 checks"] --> CL
 ```
 
-`guide/FILES.md` explains every file. `guide/LEVELS.md` says what to switch on and when.
+[`guide/FILES.md`](FILES.md) explains every file. [`guide/LEVELS.md`](LEVELS.md) says what to switch on and when.
 
 ## Prompts: when to use which
 
-`guide/PLAYBOOK.md` holds a copy-paste prompt for every step. **The prompts are shortcuts. You can change them or skip them.**
+[`guide/PLAYBOOK.md`](PLAYBOOK.md) holds a copy-paste prompt for every step. **The prompts are shortcuts. You can change them or skip them.**
 
 - Use a prompt when you want a repeatable result, or when you are new and do not yet know what to ask.
 - Skip it when you already know what you want. What matters is the file the step produces (intent, spec, plan). The exact words you used matter less.
@@ -45,14 +45,14 @@ flowchart TB
 
 | You want to | Go to | What you end up with |
 |---|---|---|
-| Start a new product | `guide/PLAYBOOK.md` phases A, B, C | Intent, rules, first working version |
-| Add a feature | `guide/PLAYBOOK.md` phase D | A branch, `intent.md`, spec change, `plan.md`, code, a review, a merge |
-| Choose how it looks (only if your project has screens or visible output) | `guide/PLAYBOOK.md` step C2 and `guide/presets/brand-skill.md` | A style guide you define, in your own words |
-| Test it | `guide/PLAYBOOK.md` steps C5 and D5 | One command that runs every check (add a UI check for a web app) |
-| Get an independent review | `docs/REVIEW.md` and `docs/INDEPENDENT_REVIEW.md` | A review from a fresh agent, and a second opinion from another company's model |
-| Fix a bug or keep it running | `guide/PLAYBOOK.md` section 10 (recovery prompts) and step C7 | Root cause, a test that fails without the fix, then the fix |
-| Run several agents at once | `guide/WHEN-TO-USE-WHAT.md` and `guide/PLAYBOOK.md` phase E | Parallel sessions, one branch each |
-| Work in a large existing codebase | `guide/LEVELS.md` Level 3 | Tests first, one area at a time |
+| Start a new product | [`guide/PLAYBOOK.md`](PLAYBOOK.md) phases A, B, C | Intent, rules, first working version |
+| Add a feature | [`guide/PLAYBOOK.md`](PLAYBOOK.md) phase D | A branch, `intent.md`, spec change, `plan.md`, code, a review, a merge |
+| Choose how it looks (only if your project has screens or visible output) | [`guide/PLAYBOOK.md`](PLAYBOOK.md) step C2 and [`guide/presets/brand-skill.md`](presets/brand-skill.md) | A style guide you define, in your own words |
+| Test it | [`guide/PLAYBOOK.md`](PLAYBOOK.md) steps C5 and D5 | One command that runs every check (add a UI check for a web app) |
+| Get an independent review | [`docs/REVIEW.md`](../docs/REVIEW.md) and [`docs/INDEPENDENT_REVIEW.md`](../docs/INDEPENDENT_REVIEW.md) | A review from a fresh agent, and a second opinion from another company's model |
+| Fix a bug or keep it running | [`guide/PLAYBOOK.md`](PLAYBOOK.md) section 10 (recovery prompts) and step C7 | Root cause, a test that fails without the fix, then the fix |
+| Run several agents at once | [`guide/WHEN-TO-USE-WHAT.md`](WHEN-TO-USE-WHAT.md) and [`guide/PLAYBOOK.md`](PLAYBOOK.md) phase E | Parallel sessions, one branch each |
+| Work in a large existing codebase | [`guide/LEVELS.md`](LEVELS.md) Level 3 | Tests first, one area at a time |
 
 ## Five common jobs, step by step
 
@@ -60,7 +60,7 @@ flowchart TB
 
 1. `git checkout -b my-feature`, then start a new session.
 2. Plan: write `docs/changes/my-feature/intent.md`. Commit.
-3. Design: update `docs/spec.md` so it describes the product as it will be after the change. Read the diff. Commit.
+3. Design: update [`docs/spec.md`](../docs/spec.md) so it describes the product as it will be after the change. Read the diff. Commit.
 4. Build: write `plan.md`, question it, commit. Start a new session, then build from the plan.
 5. Test: run the check command and fix what fails. Click through it yourself.
 6. Deploy: review in a fresh session, fix, commit, then merge.
@@ -75,11 +75,11 @@ Level 1 is one command that runs your tests, which the agent runs to check its o
 
 ### Independent review
 
-The agent that wrote the code is the worst judge of it. Start a fresh session, or use the reviewer subagent, so it reads the change cold. For risky changes (sign-in, money, migrations, anything that handles untrusted text), also ask a model from another company, following `docs/INDEPENDENT_REVIEW.md`.
+The agent that wrote the code is the worst judge of it. Start a fresh session, or use the reviewer subagent, so it reads the change cold. For risky changes (sign-in, money, migrations, anything that handles untrusted text), also ask a model from another company, following [`docs/INDEPENDENT_REVIEW.md`](../docs/INDEPENDENT_REVIEW.md).
 
 ### Maintain
 
-Use the product. Write what you find in `docs/STATUS.md`. A bug becomes the next `intent.md`. When the same mistake happens twice, turn it into a rule in `AGENTS.md` or a check, using `docs/IMPROVE.md`.
+Use the product. Write what you find in [`docs/STATUS.md`](../docs/STATUS.md). A bug becomes the next `intent.md`. When the same mistake happens twice, turn it into a rule in [`AGENTS.md`](../AGENTS.md) or a check, using [`docs/IMPROVE.md`](../docs/IMPROVE.md).
 
 ## Make it your own
 
