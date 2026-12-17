@@ -86,9 +86,16 @@ The code the agent writes can also have its own problems, such as a leaked key. 
 - **Auto mode** is the default mode for new sessions from Claude Code 2.1.284 on every plan, in interactive sessions. `claude -p` and the SDK stay on the default mode. A `defaultMode` setting still overrides it.
 - **`bypassPermissions` in a project's settings file does not take effect** (from 2.1.257). A cloned project cannot switch your prompts off by itself. Set it in your own user settings if you want it, and only inside a sandbox or container.
 - **Restricted mode** (`--restricted`, from 2.1.248) is meant for evaluation runs. It removes `WebFetch` and the built-in tools that run commands or code, and it loads only managed settings and `--settings`. Hooks, plugins and MCP servers you pass as flags can still run commands.
+- **Protected paths:** in `default` and `acceptEdits` modes, Claude asks before it writes to some sensitive places. They include `.git`, `.claude`, `.vscode`, `.idea`, `.devcontainer`, shell start-up files such as `.zshrc`, `.npmrc`, `.pre-commit-config.yaml` and lefthook files. The list is longer than this, and an allow rule does not pre-approve these paths.
+- **Rules by input parameter:** deny and ask rules can match one input of a tool, such as `Agent(model:opus)`. Allow rules cannot. The value must match exactly, so `opus` matches and a full model ID does not.
 - **Mods are not sandboxed.** The docs say "A mod is code that runs with your permissions." A mod can approve tool calls that your `deny` or `ask` rules would stop, unless the built-in guard (`sec-default@builtin`) is loaded, and it does not load in every setup. Install mods only from authors you trust. Run `claude plugin validate <folder>` first, which lists what a mod handles without running it. `--safe-mode` turns installed mods off.
 
 Sources, read 17 December 2026: the Claude Code docs pages on [permission modes](https://code.claude.com/docs/en/permission-modes), [settings](https://code.claude.com/docs/en/settings-reference), the [CLI reference](https://code.claude.com/docs/en/cli-reference) and the [mods overview](https://code.claude.com/docs/en/plugins/mods/overview), plus the [changelog](https://code.claude.com/docs/en/changelog).
+
+### Sandbox network and credential settings
+
+- `sandbox.network.deniedDomains` blocks outbound domains for sandboxed commands. A denied domain beats an allowed one. A plain domain blocks only that exact host.
+- `sandbox.credentials` hides or masks secrets. `deny` hides a file's contents or removes a variable from the environment. `mask` swaps the value for a placeholder, and the sandbox proxy puts the real value back on outbound requests. `mask` works only from user settings, managed settings or `--settings`. From 2.1.341, common places such as `~/.ssh` and `~/.aws` are hidden by default.
 
 ## Level 3: settings an organisation can lock
 
@@ -102,6 +109,7 @@ Administrators can put these in managed settings, and developers cannot override
 | `allowedMcpServers` and `allowManagedMcpServersOnly` | Only approved MCP servers, and only the organisation's list counts |
 | `strictKnownMarketplaces` | Only approved plugin marketplaces |
 | `sandbox.failIfUnavailable` | Refuse to start when the sandbox cannot run |
+| `requiredMinimumVersion` and `requiredMaximumVersion` | The oldest and newest Claude Code version allowed to start (2.1.163 or later). A version that is too old exits at startup. An invalid value is ignored, so the check fails open |
 
 ### Gateways (Level 3)
 

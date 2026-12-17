@@ -41,7 +41,11 @@ The `new-change` skill asks for the short name and sets all of this up in one go
 | `/model` | You want a different model or reasoning level |
 | `/resume` | You want to return to an earlier conversation |
 | `/rewind` | Something went wrong and you want to roll back to a checkpoint |
+| `/goal <condition>` | You want the agent to keep working until something is true, for example `/goal all tests in test/auth pass and the lint step is clean`. A model checks the condition after each turn, and that check is billed on top of your normal use. `/goal clear` stops it. Write a condition you can check, and still read the result |
+| `/doctor` | Something is not working. It checks your installation, settings, extensions and rules file and suggests fixes |
 | `/agents` | You want a reminder on how to create or manage subagents. In current versions it prints a reminder and you ask Claude to do the work. Older versions opened a menu |
+
+If a hook, plugin or mod breaks your session, start with `claude --safe-mode`. It starts with your customizations switched off, so you can tell whether the problem is in your setup or in the project.
 
 ## When to start a new session
 
