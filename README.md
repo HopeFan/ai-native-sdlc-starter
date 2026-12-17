@@ -1,8 +1,8 @@
 # AI-Native SDLC Starter
 
-![The six stages: Plan (intent.md), Design (spec.md), Build (plan.md), Test (checks), Deploy (review) and Maintain (next intent)](guide/images/readme-banner.png)
+![AI-Native SDLC Starter. Build software with an AI coding agent. Write down what you want, agree it, and check each step before the next one starts.](guide/images/readme-banner.png)
 
-A starter for building software with a coding agent. You write down what you want and why, agree it with the agent, and check each step before the next one starts. The agent reads your files, not your chat history, so it does not drift from what you agreed or forget an earlier decision.
+A starter for building software with an AI coding agent. You write down what you want and why, agree it with the agent, and check each step before the next one starts. The agent reads your files, not your chat history, so it does not drift from what you agreed or forget an earlier decision.
 
 It works for any kind of project (a web app, a script, a data pipeline, a service or an agent) and any language. It was written for Claude Code, and every tool named here is an example you can replace. The stages follow Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook): **Plan, Design, Build, Test, Deploy, Maintain**. This repo is my own arrangement of those ideas.
 
