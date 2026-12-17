@@ -2,7 +2,7 @@
 This file is a decision, and you make it. It works for any kind of project: a web app, a script, a
 data pipeline, a command line tool, a back-end service or an agent.
 
-Ask the agent: "Read the intent for this change (docs/changes/<name>/intent.md) and guide/presets/tech-stack-menu.md. Propose answers for the
+Step 6 of START-HERE.md already asks the agent for this. Ask the agent: "Read the intent for this change (docs/changes/<name>/intent.md) and guide/presets/tech-stack-menu.md. Propose answers for the
 headings in docs/TECH_STACK.md and say why for each. I will decide." Then edit it yourself.
 
 A filled-in web app example is in guide/presets/example-web-app-stack.md.

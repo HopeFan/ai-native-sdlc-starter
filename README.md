@@ -91,7 +91,7 @@ The repo has two kinds of file, in separate places.
 ## Check it works (Level 2)
 
 ```
-npm install   # only for the pre-commit hook (lefthook); skip it if you do not use Node
+npm install   # only for the pre-commit hook (lefthook); skip it if you do not use Node. Its placeholder `npm test` script is not used, because ./check runs your commands from checks.config.json
 node --test scripts/agent-hooks.test.mjs
 ./check quick
 ```
