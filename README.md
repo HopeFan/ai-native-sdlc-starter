@@ -116,6 +116,14 @@ Hosting files, database and auth setup, and sample data. `guide/presets/tech-sta
 
 Inspired by Ed Donner's course, [*AI SDLC: The AI-Native Software Engineer in the Agentic Era*](https://www.udemy.com/course/ai-sdlc-the-ai-native-software-engineer-in-the-agentic-era/). The course teaches the method. This repo is my own write-up of it, built while doing the course project, so I could reuse it on other projects. If you want to learn the method properly, take the course.
 
+## Feedback and changes
+
+This repo is meant to get better when people use it.
+
+- **Something confusing, a step that did not work, or a command that is out of date?** Open an issue. Say which file and step, and what you expected. Claude Code changes often, so reports of stale commands help most.
+- **Want to change something?** Open a pull request from a branch, keep it to one change, and run `./check quick` first. Explain what you changed and why.
+- Please keep the repo tool-agnostic. Tools named here are examples, so a new tool belongs in `guide/SWAP-YOUR-TOOLS.md` as an option, not in the main steps.
+
 ## Licence
 
 MIT. See `LICENSE`.
