@@ -1,6 +1,6 @@
 # Subagents, parallel sessions and agent teams: which one, and when
 
-**Last checked:** 17 December 2026, against the sources at the bottom.
+**Last checked:** 17 December 2026, against the sources at the bottom. The docs the check read go up to the week of 7 to 11 September 2026 and Claude Code release 2.1.333. Anything newer is not covered.
 
 Anthropic keeps changing these features. Do not adopt all of them. Pick one approach, use it on real work, and read the current docs and release notes before you change it.
 
@@ -17,6 +17,21 @@ Start with one session. Add the next option only when you hit the problem it sol
 | **Cloud agents** (not included here) | Agents on a cloud computer that pick up issues | You already trust your checks and reviews and want work to run without your laptop | Last, and with care. Untrusted issue text and write access to your repository are a dangerous mix. See [`guide/PLAYBOOK.md`](PLAYBOOK.md) phase F |
 
 People often call parallel sessions and agent teams a "swarm". The Claude Code docs use the terms above, so use those when you search.
+
+## Other ways to run work
+
+These are not extra levels. They are ways to run the options above. Each was checked against the official docs on 17 December 2026.
+
+| Feature | What it does | Notes |
+|---|---|---|
+| **Background sessions** | A subagent that Claude starts from your main conversation runs in the background by default (since Claude Code 2.1.198). `/fork` copies the conversation into a new background session | You keep working while it runs. Turn it off with `CLAUDE_CODE_FORK_SUBAGENT=0` if you want Claude to wait |
+| **Agent view** (`claude agents`) | One screen that lists all your background sessions | Use it when you have more than one running |
+| **Cloud scheduled tasks** (`/schedule`, formerly called routines) | A cloud agent that starts on a schedule, a GitHub event or an API call | In research preview. See Cloud agents in the table above before you use it |
+| **Remote Control** (`claude remote-control`) | Steer a session on your own machine from your phone or the web | The docs carry no preview label. They do not say it left preview |
+| **Ultra code review** (`/code-review ultra`) | A multi-agent review that runs in the cloud. `/ultrareview` is an alias | In research preview. You start it yourself, and it uses credits after the free runs |
+| **Mods** | A plugin that changes how Claude Code looks and behaves | Not sandboxed. Read the Mods section in `guide/SANDBOXING.md` before you install one |
+
+`/ultraplan` was removed. Use plan mode instead.
 
 ## How to choose
 
@@ -50,5 +65,6 @@ More agents do not replace review. Whoever steers the sessions is still the one 
 
 - Anthropic, "The AI-native SDLC playbook", 21 August 2026, the section on parallel sessions and subagents: https://claude.com/resources/articles/the-ai-native-sdlc-playbook
 - Claude Code docs, "Create custom subagents": https://code.claude.com/docs/en/sub-agents
+- Claude Code docs, agent view, scheduled tasks (routines), remote control, commands, changelog and "What's new": https://code.claude.com/docs/en/agent-view, https://code.claude.com/docs/en/routines, https://code.claude.com/docs/en/remote-control, https://code.claude.com/docs/en/commands, https://code.claude.com/docs/en/changelog and https://code.claude.com/docs/en/whats-new
 - Claude Code docs, "Orchestrate teams of Claude Code sessions", including "Compare with subagents": https://code.claude.com/docs/en/agent-teams
 - Claude Code docs, "Run parallel sessions with worktrees" (common workflows) and "Worktrees": https://code.claude.com/docs/en/common-workflows and https://code.claude.com/docs/en/worktrees
