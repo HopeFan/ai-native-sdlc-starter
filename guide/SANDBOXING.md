@@ -6,7 +6,7 @@ Checked against the official Claude Code docs on 17 Dec 2026 ([sandboxing](https
 
 ## Pick one fast
 
-| Your situation | Pick | Time |
+| Your situation | Pick | Rough setup time (my estimate) |
 |---|---|---|
 | Just starting, my own code, my own computer | **Permissions only** (already set in `.claude/settings.json`) | 0 |
 | I want a quick safety net on my computer | **`/sandbox`**, the built-in sandbox | 1 minute |
