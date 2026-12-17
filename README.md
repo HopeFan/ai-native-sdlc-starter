@@ -4,7 +4,9 @@
 
 A starter for building software with an AI coding agent. You write down what you want and why, agree it with the agent, and check each step before the next one starts. The agent reads your files, not your chat history, so it does not drift from what you agreed or forget an earlier decision.
 
-It works for any kind of project (a web app, a script, a data pipeline, a service or an agent) and any language. It was written for Claude Code, and every tool named here is an example you can replace. The stages follow Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook): **Plan, Design, Build, Test, Deploy, Maintain**. This repo is my own arrangement of those ideas.
+**What is an SDLC?** The software development lifecycle is the process a team follows to make software. It has six steps: plan, design, build, test, deploy and maintain. In the AI-native version, each step produces a file, and the next step starts by reading it. That is what lets an agent pick up where the last step stopped. I explain it in [Part 2 of my series](https://pipeline2insights.substack.com/p/ai-native-software-development-lifecycle).
+
+It works for any kind of project (a web app, a script, a data pipeline, a service or an agent) and any language. It was written for Claude Code, and every tool named here is an example you can replace. The six steps follow Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook). This repo is my own arrangement of those ideas.
 
 ## Who it is for
 
