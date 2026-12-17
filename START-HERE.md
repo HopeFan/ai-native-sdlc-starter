@@ -52,7 +52,10 @@ Nothing else. No GitHub account, CI, hooks or plugins are needed to begin.
 
 You will take one change from idea to a reviewed, merged result. Setup through an agreed intent (steps 1 to 4) takes about 30 minutes. Allow more time for the rest of your first change.
 
-**1. Set up the folder.** Click **Use this template** on GitHub (or copy this repo into a new folder). You use this same repo for your own project, so you do not need a second one. Then:
+**1. Set up the folder.** You use this same repo for your own project, so you do not need a second one. Pick one way:
+
+- **With GitHub:** click **Use this template**, then clone your new repo and `cd` into it. It already has a first commit, so skip `git init` and the commit below.
+- **Without GitHub:** download this repo as a zip (**Code**, then **Download ZIP**) and unpack it into a new folder. Then run:
 
 ```
 cd <your-folder>
@@ -60,6 +63,10 @@ git init -b main
 git add .
 git commit -m "Harness: start from the template"
 ```
+
+If you copied the folder with `git clone`, delete its `.git` folder first, or you will carry this repo's history into your project.
+
+You also need Claude Code installed and signed in. The [quickstart](https://code.claude.com/docs/en/quickstart) has the install command for your system. Run `claude` inside your folder to start it, and it asks you to sign in the first time. If you use a different coding agent, open it in the folder and check that it reads `AGENTS.md`. The prompts below work the same, but commands such as `/clear` may have another name.
 
 This first commit also saves some files for Level 2 (hooks, checks and CI). They do nothing until you turn them on, so ignore them for now. When your app creates data files (for example `tasks.json`), add their names to `.gitignore` so they stay out of Git.
 
@@ -98,7 +105,7 @@ rules I can test. Keep it short, and delete the template headings that do not ap
 anything in the intent that seems unclear or risky.
 ```
 
-The spec only needs to cover what this change does, so a few lines are enough. [`guide/examples/spec-excerpt.md`](guide/examples/spec-excerpt.md) shows a short one, and you can ignore the [`docs/specs/`](docs/specs/) folder until your spec grows. Read the changes. This is the design, so this is the moment to catch a wrong idea. If something looks wrong, ask whether the intent needs to change. Then commit:
+The spec describes the product as it will be once this change is done, so a few lines are enough. Put the detail on what this change adds. [`guide/examples/spec-excerpt.md`](guide/examples/spec-excerpt.md) shows a short one, and you can ignore the [`docs/specs/`](docs/specs/) folder until your spec grows. Read the changes. This is the design, so this is the moment to catch a wrong idea. If something looks wrong, ask whether the intent needs to change. Then commit:
 
 ```
 git add . && git commit -m "Design: the spec"
@@ -112,7 +119,7 @@ command that runs it, and the command that runs all the tests. Give a one-line r
 each. I will decide. Then fill in docs/TECH_STACK.md with my choices.
 ```
 
-Pick tools you can read and run. Then run the test command once, before you have any tests, to check that it starts on your machine. A runner that finds no tests may print a failure. That is fine. An error that says the command was not found, or a failing run with zero tests where you expected a pass, means the command is wrong, so fix it now (for Node, `node --test` is a common choice). Then commit:
+Pick tools you can read and run. Then run the test command once, before you have any tests, to check that it starts on your machine. With no tests yet, a runner may report zero tests, and a non-zero exit code is normal for some of them. That is fine. What you are checking is that the command starts. An error such as "command not found" or "no such file" means the command is wrong, so fix it now (for Node, `node --test` is a common choice). Then commit:
 
 ```
 git add . && git commit -m "Design: tech stack"
@@ -172,7 +179,7 @@ Read every file the agent writes before you move on. That is the one rule that m
 rm -r guide START-HERE.md
 printf '# <your project name>\n\n<one sentence on what it does and how to run it>\n' > README.md
 git add . && git commit -m "Harness: remove the guide"
-grep -rn "guide/" .
+git grep -n "guide/"
 ```
 
 The last command lists the notes in your own files that still point to the guide. They are comments in [`AGENTS.md`](AGENTS.md), [`docs/STANDARDS.md`](docs/STANDARDS.md), [`docs/TECH_STACK.md`](docs/TECH_STACK.md), `.claude/skills/brand/SKILL.md`, [`checks.config.json`](checks.config.json) and [`scripts/agent-guard-locked-tests.mjs`](scripts/agent-guard-locked-tests.mjs). Delete those lines or leave them. They do nothing. Your project's own files are [`AGENTS.md`](AGENTS.md), [`docs/`](docs/), `.claude/` and the Level 2 files, and they stay.

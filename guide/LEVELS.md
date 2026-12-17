@@ -7,13 +7,13 @@ Start at Level 1. Move up only when the level below feels easy. Level 2 is for s
 You need: Claude Code and Git. Nothing else.
 
 1. Copy this folder, run `git init`, and make your first commit.
-2. Open [`AGENTS.md`](../AGENTS.md). Replace everything in `<angle brackets>`.
+2. Open [`AGENTS.md`](../AGENTS.md). Fill in the project name and one sentence. Leave the other `<angle brackets>` for later.
 3. Open Claude Code in the folder and open [`guide/PLAYBOOK.md`](PLAYBOOK.md). Paste the first prompt.
 4. For every change: make a branch, read the diff, and commit it yourself with the stage name (`Plan: intent.md agreed`, `Build: plan.md`).
 
 `.claude/settings.json` already asks before `git push` and blocks reading `.env`. You do not need to edit it.
 
-Skip for now: [`package.json`](../package.json), [`lefthook.yml`](../lefthook.yml), `.github/`, [`scripts/`](../scripts/). They belong to Level 2. `.github/` runs as soon as you push to GitHub, and it passes on a fresh copy, but you can delete it until you want it.
+Skip for now: [`package.json`](../package.json), [`lefthook.yml`](../lefthook.yml), `.github/`, [`scripts/`](../scripts/). They belong to Level 2. `.github/` runs when you push to GitHub with Actions turned on, and it passes on a fresh copy, but you can delete it until you want it.
 
 ## Level 2: add the harness (solo or team)
 

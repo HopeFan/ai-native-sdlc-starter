@@ -17,6 +17,9 @@ test("env guard stops edits and shell mentions of .env but not .env.example", ()
   assert.ok(denied(envGuardReply({ tool_name: "Bash", tool_input: { command: "cat .env.local" } })));
   assert.ok(denied(envGuardReply({ tool_name: "Bash", tool_input: { command: "cat backend/.env.production" } })));
   assert.equal(envGuardReply({ tool_name: "Read", tool_input: { file_path: "/p/.env.example" } }), null);
+  assert.ok(denied(envGuardReply({ tool_name: "Read", tool_input: { file_path: "/p/.env.production.local" } })));
+  assert.ok(denied(envGuardReply({ tool_name: "Bash", tool_input: { command: "cat .env.staging.local" } })));
+  assert.equal(envGuardReply({ tool_name: "Read", tool_input: { file_path: "/p/.env.local.example" } }), null);
 });
 
 test("read-only guard allows reads and stops writes", () => {
@@ -66,4 +69,12 @@ test("locked tests cannot be edited, but can be run", () => {
   assert.ok(denied(lockedTestsReply({ tool_name: "Bash", tool_input: { command: "git checkout -- e2e/" } }, list, dir)));
   assert.equal(lockedTestsReply({ tool_name: "Edit", tool_input: { file_path: "/p/tests/test_other.py" } }, list, dir), null);
   assert.equal(lockedTestsReply({ tool_name: "Bash", tool_input: { command: "pytest tests/test_orders.py" } }, list, dir), null);
+});
+
+test("playwright guard keeps files inside .playwright-mcp/ and stops path climbing", () => {
+  assert.equal(playwrightFolderReply({ tool_input: { filename: ".playwright-mcp/shot.png" } }), null);
+  assert.equal(playwrightFolderReply({ tool_input: {} }), null);
+  assert.ok(denied(playwrightFolderReply({ tool_input: { filename: "shot.png" } })));
+  assert.ok(denied(playwrightFolderReply({ tool_input: { filename: ".playwright-mcp/../../README.md" } })));
+  assert.ok(denied(playwrightFolderReply({ tool_input: { filename: ".playwright-mcp/..\\..\\README.md" } })));
 });

@@ -2,7 +2,7 @@
 
 This is the map. Read it once, then use the other pages when you need them.
 
-**Everything here has been tested on real projects**, including a product built from start to finish with it (P2I Job Tracker). That does not make it the only way. Use it as a starting point, then keep what works for you and change what does not.
+**I built a product from start to finish with this method** (P2I Job Tracker), and I tested the beginner path with fresh copies of this repo. I have not tested every guide page on other projects. This is not the only way. Use it as a starting point, then keep what works for you and change what does not.
 
 The six stages (Plan, Design, Build, Test, Deploy, Maintain) come from Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook). This repo turns them into files and prompts you can copy. Read the playbook for the full reasoning.
 
