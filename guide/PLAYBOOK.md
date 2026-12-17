@@ -75,7 +75,7 @@ At Level 1 you only need git and a coding agent. For Level 2 and up, install: gi
 In the agent (Claude Code):
 - Start it in the project folder and **trust the folder** (it ignores project settings until you do). If you add an MCP server (for example the optional web-app one in [`guide/levels/mcp.web-app.json`](levels/mcp.web-app.json)), approve it the first time.
 - Auto memory is turned off for this project in `.claude/settings.json`, so the repo (not hidden notes) holds what the agent knows.
-- Permissions live in `.claude/settings.json`: ask before `git push`, deny reading `.env`. When you reach Level 2, copy [`guide/levels/settings.level2.json`](levels/settings.level2.json) over it to add the hooks and allow `Bash(npm test)`. See [`guide/LEVELS.md`](LEVELS.md).
+- Permissions live in `.claude/settings.json`: ask before `git push`, deny reading `.env`. When you reach Level 2, copy [`guide/levels/settings.level2.json`](levels/settings.level2.json) over it to add the hooks and allow `Bash(./check quick)` and `Bash(./check full)`. See [`guide/LEVELS.md`](LEVELS.md).
 - Plugins, MCP servers and skills worth having, and the rules for adding them: [`guide/presets/plugins-and-mcp.md`](presets/plugins-and-mcp.md). None are required. For a web app you may want the Playwright MCP ([`guide/levels/mcp.web-app.json`](levels/mcp.web-app.json)) and a design plugin.
 - Useful commands: `/model` (model + effort), `/usage`, `/context` (what fills the window), `/compact`, `/skills`, `/mcp`, `/plugin`.
 

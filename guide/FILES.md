@@ -28,7 +28,7 @@ Each change gets its own folder, named exactly like its git branch (`docs/change
 
 | File | What it does | Level |
 |---|---|---|
-| `.claude/settings.json` | Permissions. By default: ask before `git push`, block reading `.env` | 1 |
+| `.claude/settings.json` | Permissions. By default: ask before `git push`, and deny reading the common `.env` files. The Level 2 hook covers every `.env.*` name except the `.example`, `.sample` and `.template` ones | 1 |
 | `.claude/agents/reviewer.md` | A read-only reviewer helper | 2 |
 | `.claude/agents/ui-check.md` | A helper that checks pages in a real browser. For web apps only. Delete it if you have no screens | 2, web apps |
 | `.claude/skills/new-change/` | The procedure for starting a change: branch, folder, intent interview | 1 |

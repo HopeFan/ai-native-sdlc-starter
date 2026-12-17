@@ -1,7 +1,7 @@
 // Pure functions behind the coding agent's hooks, so they can be tested without a shell.
 // Each guard returns a reply object to send to the agent, or null to let the call through.
 
-import { isAbsolute, relative, resolve } from "node:path";
+import { isAbsolute, posix, relative, resolve } from "node:path";
 
 const deny = (reason) => ({
   hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: reason },
@@ -9,10 +9,11 @@ const deny = (reason) => ({
 
 // Files named `.env` or `.env.something` are secret. `.env.example`, `.env.sample` and `.env.template` are fine.
 const ENV_TEMPLATES = new Set(["example", "sample", "template"]);
-const ENV_IN_TEXT = /(^|[\s/"'=])\.env(?:\.([\w-]+))?(?![\w.-])/g;
-const ENV_AS_PATH = /(^|[\\/])\.env(?:\.([\w-]+))?$/;
+const ENV_IN_TEXT = /(^|[\s/"'=])\.env((?:\.[\w-]+)*)(?![\w.-])/g;
+const ENV_AS_PATH = /(^|[\\/])\.env((?:\.[\w-]+)*)$/;
 
-const isSecretEnv = (suffix) => !ENV_TEMPLATES.has(suffix ?? "");
+// The suffix is everything after `.env`, such as `.production.local`. Only a template word as the last part is safe.
+const isSecretEnv = (suffix) => !ENV_TEMPLATES.has((suffix ?? "").split(".").pop());
 
 export function envGuardReply({ tool_name: tool, tool_input: input = {} }) {
   const reason = "The .env file holds secrets, so the agent doesn't read or edit it. Ask the person to change it.";
@@ -65,7 +66,8 @@ export function readOnlyGuardReply({ tool_input: input = {} }) {
 // ui-check must save every file under .playwright-mcp/ so git never sees screenshots.
 export function playwrightFolderReply({ tool_input: input = {} }) {
   const name = input.filename;
-  if (name && !name.startsWith(".playwright-mcp/")) {
+  // Resolve the name first, so `.playwright-mcp/../README.md` cannot climb out of the folder.
+  if (name && !posix.normalize(name.replaceAll("\\", "/")).startsWith(".playwright-mcp/")) {
     return deny("Save files in .playwright-mcp/, which git ignores. Start the filename with .playwright-mcp/.");
   }
   return null;

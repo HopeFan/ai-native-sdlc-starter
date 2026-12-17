@@ -10,9 +10,9 @@ Everything named in this repo is an example. The method (intent, spec, plan, che
 | Secret scanning | gitleaks | TruffleHog, detect-secrets, or your host's built-in scanning |
 | Pre-commit checks | lefthook | pre-commit, husky, or plain git hooks |
 | CI | GitHub Actions | GitLab CI, CircleCI, or any CI you already use |
-| Check command | `./check`, which runs [`checks.config.json`](../checks.config.json) through [`scripts/check.mjs`](../scripts/check.mjs) (Node) | Edit only the `check` file to call a Makefile, `just`, `uv run`, a Python script or anything else. Hooks, CI and docs all call `./check`, so nothing else changes |
+| Check command | `./check`, which runs [`checks.config.json`](../checks.config.json) through [`scripts/check.mjs`](../scripts/check.mjs) (Node) | Edit the `check` file to call a Makefile, `just`, `uv run`, a Python script or anything else. Hooks, CI and docs call `./check`. The one exception is [`scripts/agent-check-on-stop.mjs`](../scripts/agent-check-on-stop.mjs), which calls the Node runner directly (it avoids a shell wrapper so it also works on Windows), so change that line too. Nothing else changes |
 | Hook scripts | `scripts/agent-*.mjs` (Node) | Rewrite them in Python or shell. They read one JSON object from stdin and print one JSON reply. [`scripts/agent-hooks.test.mjs`](../scripts/agent-hooks.test.mjs) shows the expected behaviour |
-| [`package.json`](../package.json) | Kept only as a shortcut for `npm run check` | Delete it if your project does not use Node. Level 2 does not need it, except for lefthook, which you can replace |
+| [`package.json`](../package.json) | Kept only as a shortcut for `npm run check` | Delete it if your project does not use Node. This starter's Level 2 checks and hook scripts are written in Node, so you need Node for them unless you rewrite them (see the row above) |
 | Browser checks (web apps only) | A UI-check subagent and the Playwright MCP server | Cypress, Selenium or manual checks |
 | Language and stack | Whatever you choose in [`docs/TECH_STACK.md`](../docs/TECH_STACK.md) | Anything |
 | Plugins and MCP servers | Optional. See [`guide/presets/plugins-and-mcp.md`](presets/plugins-and-mcp.md) | None, or others that suit you |
