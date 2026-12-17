@@ -81,6 +81,15 @@ The "never all three" rule is Simon Willison's [lethal trifecta](https://simonwi
 
 The code the agent writes can also have its own problems, such as a leaked key. Security testing and `gitleaks` catch those.
 
+## Permission modes and mods (checked 17 December 2026)
+
+- **Auto mode** is the default mode for new sessions from Claude Code 2.1.284 on every plan, in interactive sessions. `claude -p` and the SDK stay on the default mode. A `defaultMode` setting still overrides it.
+- **`bypassPermissions` in a project's settings file does not take effect** (from 2.1.257). A cloned project cannot switch your prompts off by itself. Set it in your own user settings if you want it, and only inside a sandbox or container.
+- **Restricted mode** (`--restricted`, from 2.1.248) is meant for evaluation runs. It removes `WebFetch` and the built-in tools that run commands or code, and it loads only managed settings and `--settings`. Hooks, plugins and MCP servers you pass as flags can still run commands.
+- **Mods are not sandboxed.** The docs say "A mod is code that runs with your permissions." A mod can approve tool calls that your `deny` or `ask` rules would stop, unless the built-in guard (`sec-default@builtin`) is loaded, and it does not load in every setup. Install mods only from authors you trust. Run `claude plugin validate <folder>` first, which lists what a mod handles without running it. `--safe-mode` turns installed mods off.
+
+Sources, read 17 December 2026: the Claude Code docs pages on [permission modes](https://code.claude.com/docs/en/permission-modes), [settings](https://code.claude.com/docs/en/settings-reference), the [CLI reference](https://code.claude.com/docs/en/cli-reference) and the [mods overview](https://code.claude.com/docs/en/plugins/mods/overview), plus the [changelog](https://code.claude.com/docs/en/changelog).
+
 ## Level 3: settings an organisation can lock
 
 Administrators can put these in managed settings, and developers cannot override them. All are in the official settings reference.
@@ -102,4 +111,5 @@ When many developers connect agents to company systems, a gateway sits in front 
 
 - **Level 1:** keep the permissions in `.claude/settings.json`.
 - **Level 2:** run `/sandbox` once in your project. It saves your choice in the project settings.
+- **Mods:** skip them until you know what they do. They run with your permissions.
 - **Level 3:** use a dev container or the cloud for parallel or unattended agents, and set managed settings for a team.
