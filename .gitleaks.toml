@@ -1,8 +1,4 @@
-# gitleaks' own rules, plus the one place a key is allowed: .env is gitignored,
-# and it's where this computer's own keys belong.
+# gitleaks' own rules, with no file let off. The pre-commit hook and CI use this file to scan
+# commits, so a .env committed by mistake (git add -f) fails both.
 [extend]
 useDefault = true
-
-[[allowlists]]
-description = "The local .env file, which git ignores"
-paths = ['''(^|/)\.env$''']

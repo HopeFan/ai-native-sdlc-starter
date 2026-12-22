@@ -22,7 +22,7 @@ Open [`START-HERE.md`](START-HERE.md). It is one page, with the prompts to paste
 4. Have Claude Code interview you, then write the spec and the plan. Read every file it writes, fix it, and commit it yourself.
 5. Build from the plan in a fresh session, check it, get a review and merge.
 
-`.claude/settings.json` already asks before `git push` and blocks reading your `.env` file.
+`.claude/settings.json` already asks before `git push` and stops the agent's file tools reading your `.env` file. Shell commands can still read it until you add the Level 2 hook, and no setting here is a sandbox. [`guide/SANDBOXING.md`](guide/SANDBOXING.md) explains what each level stops.
 
 ## How the work flows
 

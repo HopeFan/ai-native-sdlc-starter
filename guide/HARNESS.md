@@ -14,7 +14,7 @@ The blocks below come from my harness engineering explainer (six slides), which 
 | **Workflow** | The loop the agent runs, and the order of the work | [`guide/PLAYBOOK.md`](PLAYBOOK.md), `docs/changes/<name>/intent.md` and `plan.md`, the `new-change` skill, one commit per stage |
 | **State** | What is carried between steps and sessions | [`docs/STATUS.md`](../docs/STATUS.md), [`docs/changes/`](../docs/changes/) (one folder per change), the git history, [`docs/spec.md`](../docs/spec.md) |
 | **Sub-agents** | Helpers with their own context and limits | `.claude/agents/reviewer.md`, `.claude/agents/ui-check.md`, parallel sessions in worktrees, a second model for [`docs/INDEPENDENT_REVIEW.md`](../docs/INDEPENDENT_REVIEW.md) |
-| **Permissions** | What the agent may and may not do | `.claude/settings.json`, the hooks in [`guide/levels/settings.level2.json`](levels/settings.level2.json), `scripts/agent-guard-*.mjs`, `.gitleaks.toml`, the sandbox in Claude Code |
+| **Permissions** | What the agent may and may not do | `.claude/settings.json`, the hooks in [`guide/levels/settings.level2.json`](levels/settings.level2.json), `scripts/agent-guard-*.mjs`, `.gitleaks.toml` and `.gitleaks-worktree.toml`, the sandbox in Claude Code |
 | **Observability** | Seeing what happened and whether it worked | [`checks.config.json`](../checks.config.json), [`scripts/check.mjs`](../scripts/check.mjs), `.github/workflows/ci.yml`, [`lefthook.yml`](../lefthook.yml), [`scripts/session-log-report.mjs`](../scripts/session-log-report.mjs), the UI-check screenshots, [`docs/REVIEW.md`](../docs/REVIEW.md) |
 | **Self-improvement** | Turning mistakes into better rules | [`docs/IMPROVE.md`](../docs/IMPROVE.md), the "seen once" and "twice becomes a rule" habit |
 

@@ -1,0 +1,9 @@
+# Only for `./check quick`, which scans the working folder. The local .env is where this
+# computer's own keys belong, and git ignores it, so this scan skips it. Commit scans use
+# .gitleaks.toml, which skips nothing.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "The local .env file, which git ignores"
+paths = ['''(^|/)\.env$''']

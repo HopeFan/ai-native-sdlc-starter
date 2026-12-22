@@ -56,6 +56,10 @@ export function readOnlyGuardReply({ tool_input: input = {} }) {
     if (program === "sort" && [sub, ...rest].some((arg) => /^-[a-zA-Z]*o/.test(arg ?? ""))) {
       return deny(`sort may not write files. ${hint}`);
     }
+    // `uniq in out` writes to out, so uniq may name one file at most.
+    if (program === "uniq" && [sub, ...rest].filter((arg) => arg && !arg.startsWith("-")).length > 1) {
+      return deny(`uniq may not write files. ${hint}`);
+    }
     if (program === "git" && sub === "branch" && rest.some((arg) => !GIT_BRANCH_LIST_FLAGS.has(arg))) {
       return deny(`git branch may only list branches. ${hint}`);
     }
@@ -86,20 +90,27 @@ export function stopHookReply({ stop_hook_active: alreadyRetried }, runCheck) {
 // (one path per line, `#` for comments, a folder locks everything inside it). The agent may run a locked
 // test but may not edit it, or the list. This is a safety net, not a sandbox: it stops the edit tools and
 // common shell writes, and a determined agent could find a gap. Review still reads every test change.
-const SHELL_WRITES = /(>|\btee\b|\bsed\s+-\S*i|\bperl\s+-\S*i|\bmv\b|\brm\b|\bcp\b|\btruncate\b|\bpatch\b|\bgit\s+(checkout|restore|apply|stash|rm|mv)\b)/;
+const SHELL_WRITES = /(\btee\b|\bsed\s+-\S*i|\bperl\s+-\S*i|\bmv\b|\brm\b|\bcp\b|\btruncate\b|\bpatch\b|\bgit\s+(checkout|restore|apply|stash|rm|mv)\b)/;
+// A redirect writes only to the file after it. `2>&1` and `>&2` move output between streams and write no file,
+// so running a locked test with `2>&1 | tail` stays allowed.
+const REDIRECT_TARGET = /\d*>>?\|?\s*(?!&)["']?([^\s"';|&<>]+)/g;
 export const LOCKED_LIST = "locked-tests.txt";
 
 export function lockedTestsReply({ tool_name: tool, tool_input: input = {} }, lockedLines, projectDir) {
   const locked = [...lockedLines.map((line) => line.trim()).filter((line) => line && !line.startsWith("#")), LOCKED_LIST]
     .map((entry) => entry.replace(/^\.\//, "").replace(/\/+$/, ""));
   const reason = "This test is locked. A person saw it fail for the right reason and locked it. Change the code, not the test. Ask the person to unlock it if the test is wrong.";
-  const path = input.file_path ?? input.notebook_path;
-  if (path) {
+  const isLocked = (path) => {
     const rel = relative(projectDir, isAbsolute(path) ? path : resolve(projectDir, path)).split("\\").join("/");
-    if (locked.some((entry) => rel === entry || rel.startsWith(`${entry}/`))) return deny(reason);
-  }
+    return locked.some((entry) => rel === entry || rel.startsWith(`${entry}/`));
+  };
+  const path = input.file_path ?? input.notebook_path;
+  if (path && isLocked(path)) return deny(reason);
   if (/^(Bash|PowerShell)$/.test(tool)) {
     const command = input.command ?? "";
+    for (const [, target] of command.matchAll(REDIRECT_TARGET)) {
+      if (isLocked(target)) return deny(reason);
+    }
     if (SHELL_WRITES.test(command) && locked.some((entry) => command.includes(entry))) return deny(reason);
   }
   return null;

@@ -11,7 +11,7 @@ You need: Claude Code and Git. Nothing else.
 3. Open Claude Code in the folder and open [`guide/PLAYBOOK.md`](PLAYBOOK.md). Paste the first prompt.
 4. For every change: make a branch, read the diff, and commit it yourself with the stage name (`Plan: intent.md agreed`, `Build: plan.md`).
 
-`.claude/settings.json` already asks before `git push` and blocks reading `.env`. You do not need to edit it.
+`.claude/settings.json` already asks before `git push` and stops the agent's file tools reading `.env`. Shell commands can still read it until Level 2. You do not need to edit it.
 
 Skip for now: [`package.json`](../package.json), [`lefthook.yml`](../lefthook.yml), `.github/`, [`scripts/`](../scripts/). They belong to Level 2. `.github/` runs when you push to GitHub with Actions turned on, and it passes on a fresh copy, but you can delete it until you want it.
 
