@@ -42,7 +42,7 @@ Unit test coverage of at least 80%. Every unit test runs in under a second. The 
 
 ## Quality tools (default)
 
-Prettier and ESLint (recommended TypeScript, React Hooks and accessibility rules), ruff format and ruff check, a maximum cyclomatic complexity of 15 (ESLint `complexity`, ruff `C901`), tsc for the frontend and ty for the backend, gitleaks (allowing only the git-ignored `.env`). Details: [`guide/presets/checks-catalog.md`](checks-catalog.md).
+Prettier and ESLint (recommended TypeScript, React Hooks and accessibility rules), ruff format and ruff check, a maximum cyclomatic complexity of 15 (ESLint `complexity`, ruff `C901`), tsc for the frontend and ty for the backend, gitleaks (only the working-folder scan skips the git-ignored `.env`). Details: [`guide/presets/checks-catalog.md`](checks-catalog.md).
 
 ## Standing safety rules (default)
 

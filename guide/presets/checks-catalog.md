@@ -8,7 +8,7 @@ Pick the rows for your stack and put them in [`checks.config.json`](../../checks
 | Lint | ESLint with `--max-warnings=0`: recommended TypeScript, React Hooks, jsx-a11y rules | `ruff check` | quick |
 | Complexity | ESLint `complexity` rule, max **15** per function | ruff `C901`, max **15** | quick |
 | Types | `tsc --noEmit` | `ty check` (or mypy/pyright) | quick |
-| Secrets | `gitleaks` over the repo, allowing only the git-ignored `.env` | same | quick, pre-commit, CI |
+| Secrets | `gitleaks` over the repo. Only the working-folder scan skips the git-ignored `.env` | same | quick, pre-commit, CI |
 | Unit tests + coverage | Vitest/Jest, coverage floor **80%** | pytest + coverage, floor **80%** | quick |
 | End-to-end | Playwright | Playwright | **full only** (slow) |
 | Speed tests | each unit test under **1 second** (CI is slower than your laptop) | same | quick |
@@ -24,7 +24,7 @@ Add npm run check, which runs all of these and fails if any of them fails:
 - <formatter and linter for the backend>
 - A maximum cyclomatic complexity of 15 per function
 - <type checkers for each language>
-- gitleaks across the repo, allowing the git-ignored .env
+- gitleaks across the repo. The scan of the working folder may skip the git-ignored .env, but scans of commits must not, so a .env committed by mistake fails
 - npm test, with unit test coverage of at least 80%
 Add npm run check:quick, which runs the same checks without the end-to-end tests. Add npm run format to fix the formatting. Fix what the checks find, without weakening any rule. If a rule doesn't suit this project, ask me first. Add npm run check to AGENTS.md, run it and show me the output.
 ```

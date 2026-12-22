@@ -136,7 +136,7 @@ Edit checks.config.json so that ./check full runs all of these and fails if any 
 - <formatter and linter for each language in the project>
 - A maximum cyclomatic complexity of 15 per function
 - <type checkers for each language>
-- gitleaks across the repo, allowing the git-ignored .env
+- gitleaks across the repo. The scan of the working folder may skip the git-ignored .env, but scans of commits must not, so a .env committed by mistake fails
 - the test command from docs/TECH_STACK.md, with unit test coverage of at least 80%
 Make ./check quick run the same checks without the slow end-to-end tests. Add one command that fixes the formatting. Fix what the checks find, without weakening any rule. If a rule doesn't suit this project, ask me first. Add ./check full to AGENTS.md, run it and show me the output.
 ```
@@ -362,7 +362,7 @@ Split docs/spec.md by product area. Keep docs/spec.md at the same path as a shor
 Commit `Design: split the spec`.
 
 ### When an intent needs a hosted database / auth / third-party account
-Set it up by hand (you create the accounts and write `.env`; the agent can't read it). Verify with a small script that tests each setting without printing the secrets. Connect database MCP servers **read-only and to one project**. After the first real run, have the agent check the live database: list tables, confirm row-level security on every table, run the host's security advisors, report only.
+Set it up by hand (you create the accounts and write `.env`; the agent's file tools can't read it, and the Level 2 hook stops shell commands that name it). Verify with a small script that tests each setting without printing the secrets. Connect database MCP servers **read-only and to one project**. After the first real run, have the agent check the live database: list tables, confirm row-level security on every table, run the host's security advisors, report only.
 
 ---
 
@@ -566,4 +566,4 @@ What are the three most likely ways this plan fails? What did you assume that I 
 - [ ] `.claude/skills/brand/SKILL.md`: after you choose a mockup
 - [ ] `.claude/agents/reviewer.md`: set a model different from your session's
 - [ ] Your local secrets file (written by you, git-ignored) and an example file with names only
-| `.env` | **you** | when needed | agent can't read or edit |
+| `.env` | **you** | when needed | agent's file tools can't read or edit it; Level 2 hook stops shell commands that name it |

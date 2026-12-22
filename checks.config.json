@@ -7,7 +7,7 @@
     },
     {
       "name": "secrets (gitleaks)",
-      "run": "gitleaks dir --redact --no-banner ."
+      "run": "gitleaks dir --config .gitleaks-worktree.toml --redact --no-banner ."
     }
   ],
   "full": []

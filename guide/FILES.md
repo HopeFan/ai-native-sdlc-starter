@@ -40,7 +40,8 @@ Each change gets its own folder, named exactly like its git branch (`docs/change
 | [`scripts/agent-guard-locked-tests.mjs`](../scripts/agent-guard-locked-tests.mjs) | The hook that enforces [`locked-tests.txt`](../locked-tests.txt) | 2 |
 | [`checks.config.json`](../checks.config.json) | The list of checks `./check quick` runs | 2 |
 | [`lefthook.yml`](../lefthook.yml) | Checks that run before each commit | 2 |
-| `.gitleaks.toml` | Secret scanning rules | 2 |
+| `.gitleaks.toml` | Secret scanning rules for commits (pre-commit and CI). No file is let off | 2 |
+| `.gitleaks-worktree.toml` | The same rules for `./check quick`, which scans the working folder and skips the git-ignored `.env` | 2 |
 | `.github/workflows/ci.yml` | The same checks on a clean machine, on every push | 2 |
 
 ## Where the prompts live
